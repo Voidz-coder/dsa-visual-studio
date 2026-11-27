@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="theme-dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,90 +23,11 @@
   <style>
     /* =========================================================================
        EXACT DUAL COLOR PALETTE DESIGN TOKENS
-       1. Midnight Dark (#030407, #1558C9/#1D63ED, #D4FF24)
-       2. Warm Light (#F8F4E7, #4E342E, #CC5500)
+       1. Warm Light (DEFAULT): #F8F4E7, #4E342E, #CC5500
+       2. Midnight Dark:        #030407, #1558C9/#1D63ED, #D4FF24
        ========================================================================= */
     :root,
-    html.theme-dark {
-      --bg-page: #030407;
-      --bg-header: #030407;               /* 100% Solid Opaque */
-      --header-border: #162442;
-      --header-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
-
-      --bg-card: #080D17;
-      --bg-elevated: #0C1322;
-      --bg-input: #0C1322;
-      --border-main: #172747;
-      --border-pill: #1B2E52;
-      --border-soft: #121E38;
-      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-
-      --text-main: #F3F6FC;
-      --text-strong: #FFFFFF;
-      --text-muted: #8B9BB8;
-
-      /* Electric Cobalt Blue — Logo, Active Nav, Active Sub-Tabs, Randomize, Big-O, Compare */
-      --cobalt: #1D63ED;
-      --cobalt-deep: #1558C9;
-      --cobalt-hover: #256FF5;
-      --cobalt-text: #FFFFFF;
-      --cobalt-bright: #3B82F6;
-      --cobalt-soft: rgba(29, 99, 237, 0.16);
-      --cobalt-border: rgba(59, 130, 246, 0.55);
-
-      /* Acid Lime — Play, Load, Trace, Insert, Active Speed, Code Signature Pill, Active Key/Stack Top */
-      --action: #D4FF24;
-      --action-hover: #C2EE16;
-      --action-text: #030407;
-      --action-soft: rgba(212, 255, 36, 0.12);
-      --action-border: rgba(212, 255, 36, 0.6);
-
-      /* Status Dot & Label */
-      --status-dot: #D4FF24;
-      --status-label: #3B82F6;
-
-      /* Code Editor */
-      --bg-code: #080C15;
-      --bg-code-header: #080C15;
-      --code-border: #172747;
-      --code-text: #E8EEF8;
-      --code-muted: #5A6B8C;
-      --code-line-bg: rgba(212, 255, 36, 0.11);
-      --code-line-bar: #D4FF24;
-      --syn-kw: #4DA3FF;
-      --syn-fn: #D4FF24;
-      --syn-num: #7CC4FF;
-      --syn-cmt: #5E7399;
-
-      /* Sorted / Balanced Emerald */
-      --sorted-bg: rgba(34, 197, 94, 0.14);
-      --sorted-border: #22C55E;
-      --sorted-text: #4ADE80;
-      --sorted-val: #ECFDF5;
-
-      /* Unbalanced / Error Coral */
-      --danger-bg: rgba(239, 68, 68, 0.16);
-      --danger-border: #F87171;
-      --danger-text: #FCA5A5;
-
-      /* Scrollbars */
-      --scroll-track: #0C1322;
-      --scroll-thumb: #1D63ED;
-      --scroll-thumb-hover: #D4FF24;
-
-      /* Slider */
-      --slider-track: #172747;
-      --slider-thumb: #E8EEF8;
-      --slider-thumb-border: #1D63ED;
-
-      /* SVG Tree */
-      --svg-edge: #274172;
-      --svg-node-bg: #0C1322;
-      --svg-node-stroke: #1D63ED;
-      --svg-node-text: #F3F6FC;
-    }
-
-    html.theme-light {
+    html[data-theme="light"] {
       --bg-page: #F8F4E7;
       --bg-header: #F8F4E7;               /* 100% Solid Opaque */
       --header-border: #E2D9C2;
@@ -181,6 +102,84 @@
       --svg-node-bg: #FFFDF7;
       --svg-node-stroke: #4E342E;
       --svg-node-text: #4E342E;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #030407;
+      --bg-header: #030407;               /* 100% Solid Opaque */
+      --header-border: #162442;
+      --header-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+
+      --bg-card: #080D17;
+      --bg-elevated: #0C1322;
+      --bg-input: #0C1322;
+      --border-main: #172747;
+      --border-pill: #1B2E52;
+      --border-soft: #121E38;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+
+      --text-main: #F3F6FC;
+      --text-strong: #FFFFFF;
+      --text-muted: #8B9BB8;
+
+      /* Electric Cobalt Blue */
+      --cobalt: #1D63ED;
+      --cobalt-deep: #1558C9;
+      --cobalt-hover: #256FF5;
+      --cobalt-text: #FFFFFF;
+      --cobalt-bright: #3B82F6;
+      --cobalt-soft: rgba(29, 99, 237, 0.16);
+      --cobalt-border: rgba(59, 130, 246, 0.55);
+
+      /* Acid Lime */
+      --action: #D4FF24;
+      --action-hover: #C2EE16;
+      --action-text: #030407;
+      --action-soft: rgba(212, 255, 36, 0.12);
+      --action-border: rgba(212, 255, 36, 0.6);
+
+      --status-dot: #D4FF24;
+      --status-label: #3B82F6;
+
+      /* Code Editor */
+      --bg-code: #080C15;
+      --bg-code-header: #080C15;
+      --code-border: #172747;
+      --code-text: #E8EEF8;
+      --code-muted: #5A6B8C;
+      --code-line-bg: rgba(212, 255, 36, 0.11);
+      --code-line-bar: #D4FF24;
+      --syn-kw: #4DA3FF;
+      --syn-fn: #D4FF24;
+      --syn-num: #7CC4FF;
+      --syn-cmt: #5E7399;
+
+      /* Sorted / Balanced Emerald */
+      --sorted-bg: rgba(34, 197, 94, 0.14);
+      --sorted-border: #22C55E;
+      --sorted-text: #4ADE80;
+      --sorted-val: #ECFDF5;
+
+      /* Unbalanced / Error Coral */
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: #F87171;
+      --danger-text: #FCA5A5;
+
+      /* Scrollbars */
+      --scroll-track: #0C1322;
+      --scroll-thumb: #1D63ED;
+      --scroll-thumb-hover: #D4FF24;
+
+      /* Slider */
+      --slider-track: #172747;
+      --slider-thumb: #E8EEF8;
+      --slider-thumb-border: #1D63ED;
+
+      /* SVG Tree */
+      --svg-edge: #274172;
+      --svg-node-bg: #0C1322;
+      --svg-node-stroke: #1D63ED;
+      --svg-node-text: #F3F6FC;
     }
 
     /* =========================================================================
@@ -533,10 +532,10 @@
       <!-- Right Theme Switcher Button -->
       <button id="themeToggleBtn" onclick="toggleTheme()"
               class="surface-pill px-3.5 py-2 rounded-2xl flex items-center gap-2.5 text-xs font-bold text-main hover:opacity-90 transition-all shrink-0"
-              aria-label="Toggle Midnight Dark or Warm Light Theme">
+              aria-label="Toggle Warm Light or Midnight Dark Theme">
         <span id="themeSwatches" class="flex items-center -space-x-0.5"></span>
-        <span id="themeLabel">Midnight Dark</span>
-        <span id="themeIcon" class="text-sm leading-none" aria-hidden="true"></span>
+        <span id="themeLabel">Warm Light</span>
+        <span id="themeIcon" class="text-sm leading-none" aria-hidden="true">&#9728;</span>
       </button>
     </div>
   </header>
@@ -547,10 +546,9 @@
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
 
     <!-- =======================================================================
-         MODULE 1: SORTING ALGORITHMS
+         MODULE 1: SORTING ALGORITHMS (ALL 5)
          ======================================================================= -->
     <section id="section-sorting" class="flex flex-col gap-5">
-      <!-- Unified Sorting Controls Card (Matches Screenshots) -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
         <!-- Row 1: Segmented Algorithm Tabs + Complexity Pill -->
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -570,6 +568,7 @@
             <span class="text-xs font-semibold text-muted">Presets:</span>
             <button onclick="loadSortPreset([6,5,12,10,9,1])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[6, 5, 12, 10, 9, 1]</button>
             <button onclick="loadSortPreset([72,50,10,44,20,8,15])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[72, 50, 10, 44, 20, 8, 15]</button>
+            <button onclick="loadSortPreset([12,4,5,6,7,3,1,15])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[12, 4, 5, 6, 7, 3, 1, 15]</button>
             <button onclick="loadSortPreset([9,4,3,8,10,2,5])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[9, 4, 3, 8, 10, 2, 5]</button>
             <button onclick="randomizeSortArray()" class="btn-cobalt px-3.5 py-1.5 rounded-xl text-xs">Randomize</button>
           </div>
@@ -614,7 +613,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left Column: Code Editor + Live Variables / Call Stack -->
         <div class="lg:col-span-5 flex flex-col gap-5 min-w-0">
-          <!-- macOS Code Viewer -->
           <div class="code-panel rounded-2xl overflow-hidden">
             <div class="code-panel-header px-4 py-3 flex items-center justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
@@ -631,7 +629,6 @@
             <div id="sortCodeBody" class="py-3 font-mono overflow-x-auto max-h-[380px] custom-scroll"></div>
           </div>
 
-          <!-- Live Variables or Call Stack -->
           <div class="surface-card rounded-2xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-soft);">
               <h2 id="sortStateTitle" class="text-xs font-extrabold uppercase tracking-wider text-strong">LIVE VARIABLES</h2>
@@ -646,7 +643,6 @@
 
         <!-- Right Column: Status Narration + Array arr[] + Tailored Bottom Panel -->
         <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
-          <!-- Narration Card -->
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -658,7 +654,6 @@
             <p id="sortNarration" class="text-sm sm:text-[15px] font-medium text-main min-h-[44px] leading-relaxed"></p>
           </div>
 
-          <!-- Primary Array arr[] Card -->
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
@@ -670,7 +665,6 @@
             <div id="sortArrayVisual" class="flex flex-wrap items-center justify-center gap-3 pt-7 pb-5 px-2 min-h-[145px]"></div>
           </div>
 
-          <!-- Algorithm-Specific Bottom Card -->
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <h2 id="sortSecondaryTitle" class="text-xs font-extrabold uppercase tracking-wider text-strong">Auxiliary View</h2>
@@ -686,9 +680,7 @@
          MODULE 2: PREFIX / POSTFIX / INFIX CONVERSIONS
          ======================================================================= -->
     <section id="section-conversions" class="hidden flex-col gap-4">
-      <!-- Conversion Controls Card -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
-        <!-- Row 1: 6 Conversion Sub-Tabs + Cheat Sheet Button -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="surface-pill inline-flex flex-wrap items-center p-1 rounded-xl gap-1">
             <button id="convTab-in2post" onclick="selectConvMode('in2post')" class="subtab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Infix &rarr; Postfix</button>
@@ -701,7 +693,6 @@
           <button onclick="toggleCheatSheet(true)" class="btn-cobalt px-3.5 py-1.5 rounded-xl text-xs">Precedence &amp; Traps</button>
         </div>
 
-        <!-- Row 2: Tricky Presets + Custom Expression & Trace -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold text-muted">Tricky Presets:</span>
@@ -718,7 +709,6 @@
         <div id="convErrorMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"
              style="background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text);"></div>
 
-        <!-- Row 3: Playback Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex items-center gap-2">
             <button onclick="convReset()" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Reset</button>
@@ -777,7 +767,6 @@
 
       <!-- Symmetrical Fixed-Height Two-Column Workspace (520px desktop, 320px trace table mobile) -->
       <div class="conv-workspace">
-        <!-- Left: Visual Stack -->
         <div class="surface-card rounded-2xl p-4 conv-stack-card gap-3">
           <div class="flex items-center justify-between shrink-0">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">VISUAL STACK</h2>
@@ -788,9 +777,7 @@
           <div class="text-center text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-muted shrink-0">BOTTOM OF STACK</div>
         </div>
 
-        <!-- Right: Explanation/Output + Fixed-Height Scrollable Exam-Style Step Trace Table -->
         <div class="conv-right-col">
-          <!-- Step Explanation + Live Output -->
           <div class="surface-card rounded-2xl p-4 conv-explain-card flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -841,7 +828,6 @@
          MODULE 3: AVL TREE VISUALIZER
          ======================================================================= -->
     <section id="section-avl" class="hidden flex-col gap-5">
-      <!-- Operations & Playback Controls Card -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -888,11 +874,8 @@
         </div>
       </div>
 
-      <!-- AVL Split Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Code Panel + Scrollable Rotation History Log -->
         <div class="lg:col-span-5 flex flex-col gap-5 min-w-0">
-          <!-- macOS Code Viewer -->
           <div class="code-panel rounded-2xl overflow-hidden">
             <div class="code-panel-header px-4 py-3 flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
@@ -909,7 +892,6 @@
             <div id="avlCodeBody" class="py-3 font-mono overflow-x-auto max-h-[340px] custom-scroll"></div>
           </div>
 
-          <!-- Rotation History Log -->
           <div class="surface-card rounded-2xl overflow-hidden flex flex-col h-[270px]">
             <div class="px-4 py-2.5 border-b flex items-center justify-between shrink-0"
                  style="background-color: var(--bg-elevated); border-color: var(--border-main);">
@@ -920,9 +902,7 @@
           </div>
         </div>
 
-        <!-- Right: Narration + SVG AVL Canvas + Live Traversals Bar -->
         <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
-          <!-- Narration Banner -->
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -935,7 +915,6 @@
             <p id="avlExplanation" class="text-sm sm:text-[15px] font-medium text-main min-h-[44px] leading-relaxed"></p>
           </div>
 
-          <!-- Interactive SVG Tree Canvas -->
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">INTERACTIVE AVL TREE CANVAS</h2>
@@ -950,7 +929,6 @@
             </div>
           </div>
 
-          <!-- Live Traversals Bar -->
           <div class="surface-card rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs font-mono">
             <div class="surface-pill rounded-xl p-3 flex flex-col gap-1">
               <span class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--sorted-text);">Inorder (Sorted)</span>
@@ -1056,9 +1034,9 @@
        ========================================================================= -->
   <script>
     /* =========================================================================
-       0. THEME, SYNTAX HIGHLIGHTING & NAVIGATION
+       0. THEME (WARM LIGHT DEFAULT), SYNTAX HIGHLIGHTING & NAVIGATION
        ========================================================================= */
-    const THEME_KEY = 'dsa-studio-theme';
+    const THEME_KEY = 'dsa_studio_theme';
     let currentMainTab = 'sorting';
 
     function escapeHtml(str) {
@@ -1106,8 +1084,8 @@
 
     function applyTheme(theme) {
       const isDark = theme === 'dark';
-      document.documentElement.classList.toggle('theme-dark', isDark);
-      document.documentElement.classList.toggle('theme-light', !isDark);
+      const resolved = isDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', resolved);
 
       document.getElementById('themeLabel').textContent = isDark ? 'Midnight Dark' : 'Warm Light';
       document.getElementById('themeIcon').innerHTML = isDark ? '&#9790;' : '&#9728;';
@@ -1118,7 +1096,7 @@
         : `<span class="w-3 h-3 rounded-full" style="background:#4E342E;"></span>
            <span class="w-3 h-3 rounded-full" style="background:#CC5500;"></span>`;
 
-      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem(THEME_KEY, resolved); } catch (e) {}
 
       if (currentMainTab === 'sorting') renderSortCurrent();
       if (currentMainTab === 'conversions') renderConvCurrent(false);
@@ -1126,7 +1104,7 @@
     }
 
     function toggleTheme() {
-      const isDark = document.documentElement.classList.contains('theme-dark');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       applyTheme(isDark ? 'light' : 'dark');
     }
 
@@ -1157,7 +1135,7 @@
     }
 
     /* =========================================================================
-       1. SORTING ENGINE (INSERTION, SELECTION, QUICK, MERGE)
+       1. SORTING ENGINE (INSERTION, SELECTION, QUICK, MERGE, HEAP)
        ========================================================================= */
     const SORT_META = {
       insertion: {
@@ -1832,7 +1810,7 @@
     }
 
     function randomizeSortArray() {
-      const len = 6 + Math.floor(Math.random() * 3); // 6 to 8 numbers
+      const len = 6 + Math.floor(Math.random() * 3);
       const arr = Array.from({ length: len }, () => Math.floor(Math.random() * 88) + 2);
       loadSortPreset(arr);
     }
@@ -2030,7 +2008,6 @@
       if (!st) return;
       const meta = SORT_META[sortState.algo];
 
-      // Complexity Pill
       document.getElementById('sortComplexityBadge').innerHTML = `
         <span>Best: <strong style="color:var(--cobalt-bright);">${meta.best}</strong></span>
         <span>&bull;</span>
@@ -2039,13 +2016,11 @@
         <span>Space: <strong style="color:var(--cobalt-bright);">${meta.space}</strong></span>
       `;
 
-      // Playback UI
       document.getElementById('sortStepBadge').textContent = `Step ${sortState.idx} / ${sortState.steps.length - 1}`;
       document.getElementById('sortScrubber').value = sortState.idx;
       document.getElementById('sortPrevBtn').disabled = sortState.idx <= 0;
       document.getElementById('sortNextBtn').disabled = sortState.idx >= sortState.steps.length - 1;
 
-      // Code Panel with Syntax Highlighting
       document.getElementById('sortCodeTitle').textContent = meta.file;
       document.getElementById('sortCodeSig').textContent = meta.sig;
       document.getElementById('sortOpLabel').textContent = meta.opLabel;
@@ -2056,7 +2031,6 @@
         return `<div class="code-line ${lineNo === st.line ? 'code-line-active' : ''}"><span class="code-lnum">${lineNo}</span><span>${highlightJavaLine(ln)}</span></div>`;
       }).join('');
 
-      // Narration
       document.getElementById('sortPhaseBadge').textContent = st.phase;
       document.getElementById('sortNarration').textContent = st.msg;
       if (sortState.algo === 'heap') {
@@ -2070,7 +2044,6 @@
           : `[0 .. ${st.arr.length - 1}]`;
       }
 
-      // Variables or Call Stack
       const stTitle = document.getElementById('sortStateTitle');
       const stBody = document.getElementById('sortStateBody');
       if (sortState.algo === 'insertion' || sortState.algo === 'selection') {
@@ -2127,7 +2100,6 @@
         }
       }
 
-      // Legend & Square Array Cells (Matching Screenshots!)
       const legend = document.getElementById('sortLegend');
       if (sortState.algo === 'insertion') {
         legend.innerHTML = `
@@ -2205,7 +2177,6 @@
           </div>`;
       }).join('');
 
-      // Tailored Bottom Panel (Matches Screenshot!)
       const secTitle = document.getElementById('sortSecondaryTitle');
       const secHint = document.getElementById('sortSecondaryHint');
       const secBody = document.getElementById('sortSecondaryBody');
@@ -2543,7 +2514,6 @@
         return { tokens: revTokens, steps, pipeline: { step1: joinOut(revTokens), step2: modPostfix, step3: finalPrefix } };
       }
 
-      // Operand-Stack Models
       const isPrefixInput = mode === 'pre2in' || mode === 'pre2post';
       const toInfix = mode === 'post2in' || mode === 'pre2in';
       const scanOrder = isPrefixInput
@@ -2727,7 +2697,6 @@
       document.getElementById('convPrevBtn').disabled = convState.idx <= 0;
       document.getElementById('convNextBtn').disabled = convState.idx >= total;
 
-      // 3-Step Prefix Pipeline
       const pipeEl = document.getElementById('convPrefixPipeline');
       if (convState.mode === 'in2pre' && convState.pipeline) {
         pipeEl.classList.remove('hidden');
@@ -2738,7 +2707,6 @@
         pipeEl.classList.add('hidden');
       }
 
-      // Input Token Stream
       const isRightToLeft = convState.mode === 'pre2in' || convState.mode === 'pre2post';
       document.getElementById('convTokenStream').innerHTML = convState.tokens.map((tok, i) => {
         const isCurrent = i === st.tokenIdx;
@@ -2755,7 +2723,6 @@
         return `<div class="min-w-[38px] h-10 px-2.5 rounded-xl border-2 flex items-center justify-center font-mono font-bold text-sm transition-all" style="${style}">${escapeHtml(tok)}</div>`;
       }).join('');
 
-      // Visual Stack
       document.getElementById('convStackActionBadge').textContent = st.action;
       const stackWrap = document.getElementById('convVisualStack');
       if (!st.stack.length) {
@@ -2775,13 +2742,11 @@
         stackWrap.scrollTop = -stackWrap.scrollHeight;
       }
 
-      // Explanation & Live Output
       document.getElementById('convRuleTitle').textContent = st.ruleTitle;
       document.getElementById('convTrapBadge').classList.toggle('hidden', !st.trap);
       document.getElementById('convExplanation').textContent = st.explain;
       document.getElementById('convOutputValue').textContent = st.output || '—';
 
-      // Exam-Style Step Trace Table
       document.getElementById('convRowCountPill').textContent = `${convState.idx + 1} / ${convState.steps.length} rows`;
       const traceBody = document.getElementById('convTraceBody');
       const traceScroll = document.getElementById('convTraceScroll');
@@ -3291,7 +3256,7 @@
       if (!snap.logs.length) {
         logWrap.innerHTML = `<div class="text-muted text-xs">No operations recorded yet.</div>`;
       } else {
-        logWrap.innerHTML = snap.logs.map((entry, ei) => {
+        logWrap.innerHTML = snap.logs.map(entry => {
           const isRot = ['LL', 'RR', 'LR', 'RL'].includes(entry.tag);
           return `<div class="px-2.5 py-1.5 rounded-lg border flex items-center gap-2"
             style="${isRot ? 'background-color:var(--action-soft);border-color:var(--action-border);' : 'background-color:var(--bg-elevated);border-color:var(--border-soft);'}">
@@ -3307,7 +3272,7 @@
     }
 
     /* =========================================================================
-       4. KEYBOARD SHORTCUTS & BOOTSTRAP
+       4. KEYBOARD SHORTCUTS & BOOTSTRAP (WARM LIGHT DEFAULT)
        ========================================================================= */
     document.addEventListener('keydown', e => {
       const tag = document.activeElement ? document.activeElement.tagName : '';
@@ -3336,7 +3301,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      let savedTheme = 'dark';
+      let savedTheme = 'light'; // Warm Light is the default for all first-time visitors
       try {
         const stored = localStorage.getItem(THEME_KEY);
         if (stored === 'light' || stored === 'dark') savedTheme = stored;
