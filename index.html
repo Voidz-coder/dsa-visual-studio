@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Visual Studio — Sorting, Conversions &amp; AVL Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       EXACT DUAL COLOR PALETTE DESIGN TOKENS
+       1. Midnight Dark (#030407, #1558C9/#1D63ED, #D4FF24)
+       2. Warm Light (#F8F4E7, #4E342E, #CC5500)
+       ========================================================================= */
+    :root,
+    html.theme-dark {
+      --bg-page: #030407;
+      --bg-header: #030407;               /* 100% Solid Opaque */
+      --header-border: #162442;
+      --header-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+
+      --bg-card: #080D17;
+      --bg-elevated: #0C1322;
+      --bg-input: #0C1322;
+      --border-main: #172747;
+      --border-pill: #1B2E52;
+      --border-soft: #121E38;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+
+      --text-main: #F3F6FC;
+      --text-strong: #FFFFFF;
+      --text-muted: #8B9BB8;
+
+      /* Electric Cobalt Blue — Logo, Active Nav, Active Sub-Tabs, Randomize, Big-O, Compare */
+      --cobalt: #1D63ED;
+      --cobalt-deep: #1558C9;
+      --cobalt-hover: #256FF5;
+      --cobalt-text: #FFFFFF;
+      --cobalt-bright: #3B82F6;
+      --cobalt-soft: rgba(29, 99, 237, 0.16);
+      --cobalt-border: rgba(59, 130, 246, 0.55);
+
+      /* Acid Lime — Play, Load, Trace, Insert, Active Speed, Code Signature Pill, Active Key/Stack Top */
+      --action: #D4FF24;
+      --action-hover: #C2EE16;
+      --action-text: #030407;
+      --action-soft: rgba(212, 255, 36, 0.12);
+      --action-border: rgba(212, 255, 36, 0.6);
+
+      /* Status Dot & Label */
+      --status-dot: #D4FF24;
+      --status-label: #3B82F6;
+
+      /* Code Editor */
+      --bg-code: #080C15;
+      --bg-code-header: #080C15;
+      --code-border: #172747;
+      --code-text: #E8EEF8;
+      --code-muted: #5A6B8C;
+      --code-line-bg: rgba(212, 255, 36, 0.11);
+      --code-line-bar: #D4FF24;
+      --syn-kw: #4DA3FF;
+      --syn-fn: #D4FF24;
+      --syn-num: #7CC4FF;
+      --syn-cmt: #5E7399;
+
+      /* Sorted / Balanced Emerald */
+      --sorted-bg: rgba(34, 197, 94, 0.14);
+      --sorted-border: #22C55E;
+      --sorted-text: #4ADE80;
+      --sorted-val: #ECFDF5;
+
+      /* Unbalanced / Error Coral */
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: #F87171;
+      --danger-text: #FCA5A5;
+
+      /* Scrollbars */
+      --scroll-track: #0C1322;
+      --scroll-thumb: #1D63ED;
+      --scroll-thumb-hover: #D4FF24;
+
+      /* Slider */
+      --slider-track: #172747;
+      --slider-thumb: #E8EEF8;
+      --slider-thumb-border: #1D63ED;
+
+      /* SVG Tree */
+      --svg-edge: #274172;
+      --svg-node-bg: #0C1322;
+      --svg-node-stroke: #1D63ED;
+      --svg-node-text: #F3F6FC;
+    }
+
+    html.theme-light {
+      --bg-page: #F8F4E7;
+      --bg-header: #F8F4E7;               /* 100% Solid Opaque */
+      --header-border: #E2D9C2;
+      --header-shadow: 0 2px 10px rgba(78, 52, 46, 0.06);
+
+      --bg-card: #FFFDF7;
+      --bg-elevated: #EFE9D8;
+      --bg-input: #FFFDF7;
+      --border-main: #E2D9C2;
+      --border-pill: #DDD3BA;
+      --border-soft: #EDE6D4;
+      --card-shadow: 0 2px 10px rgba(78, 52, 46, 0.06);
+
+      --text-main: #4E342E;
+      --text-strong: #3E2723;
+      --text-muted: #7A5E56;
+
+      /* Burnt Orange serves both navigation & primary actions in Warm Light */
+      --cobalt: #CC5500;
+      --cobalt-deep: #B34700;
+      --cobalt-hover: #B34700;
+      --cobalt-text: #FFFFFF;
+      --cobalt-bright: #CC5500;
+      --cobalt-soft: rgba(204, 85, 0, 0.11);
+      --cobalt-border: rgba(204, 85, 0, 0.45);
+
+      --action: #CC5500;
+      --action-hover: #B34700;
+      --action-text: #FFFFFF;
+      --action-soft: rgba(204, 85, 0, 0.13);
+      --action-border: rgba(204, 85, 0, 0.55);
+
+      --status-dot: #CC5500;
+      --status-label: #CC5500;
+
+      /* Rich Chocolate Brown Code Editor */
+      --bg-code: #452C26;
+      --bg-code-header: #452C26;
+      --code-border: #3B241F;
+      --code-text: #F8F4E7;
+      --code-muted: #B89B92;
+      --code-line-bg: rgba(204, 85, 0, 0.28);
+      --code-line-bar: #CC5500;
+      --syn-kw: #FFB074;
+      --syn-fn: #FFE082;
+      --syn-num: #FF9E80;
+      --syn-cmt: #C2A89E;
+
+      /* Sorted / Balanced Forest Green */
+      --sorted-bg: #EAF4EA;
+      --sorted-border: #2E7D32;
+      --sorted-text: #1B5E20;
+      --sorted-val: #1B5E20;
+
+      /* Unbalanced / Error */
+      --danger-bg: #FDECE8;
+      --danger-border: #D84315;
+      --danger-text: #BF360C;
+
+      /* Scrollbars */
+      --scroll-track: #EFE9D8;
+      --scroll-thumb: #CC5500;
+      --scroll-thumb-hover: #4E342E;
+
+      /* Slider */
+      --slider-track: #DDD3BA;
+      --slider-thumb: #FFFDF7;
+      --slider-thumb-border: #7A5E56;
+
+      /* SVG Tree */
+      --svg-edge: #B6A497;
+      --svg-node-bg: #FFFDF7;
+      --svg-node-stroke: #4E342E;
+      --svg-node-text: #4E342E;
+    }
+
+    /* =========================================================================
+       CORE LAYOUT & SURFACES
+       ========================================================================= */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* 100% Solid Opaque Sticky Top Navigation Header */
+    .solid-top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--header-border);
+      box-shadow: var(--header-shadow);
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      box-shadow: var(--card-shadow);
+    }
+
+    .surface-pill {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-pill);
+    }
+
+    .text-main { color: var(--text-main); }
+    .text-strong { color: var(--text-strong); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Buttons */
+    .btn-action {
+      background-color: var(--action);
+      color: var(--action-text);
+      border: 1px solid var(--action);
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-action:hover:not(:disabled) { background-color: var(--action-hover); }
+    .btn-action:active:not(:disabled) { transform: scale(0.97); }
+
+    .btn-cobalt {
+      background-color: var(--cobalt);
+      color: var(--cobalt-text);
+      border: 1px solid var(--cobalt);
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-cobalt:hover:not(:disabled) { background-color: var(--cobalt-hover); }
+    .btn-cobalt:active:not(:disabled) { transform: scale(0.97); }
+
+    .btn-ghost {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-pill);
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--cobalt); }
+    .btn-ghost:disabled,
+    .btn-action:disabled,
+    .btn-cobalt:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-pill-active {
+      background-color: var(--cobalt);
+      color: var(--cobalt-text);
+      font-weight: 700;
+    }
+    .nav-pill-idle {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .nav-pill-idle:hover { color: var(--text-main); }
+
+    .subtab-active {
+      background-color: var(--cobalt);
+      color: var(--cobalt-text);
+      font-weight: 700;
+    }
+    .subtab-idle {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .subtab-idle:hover { color: var(--text-main); }
+
+    .input-studio {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-pill);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-studio:focus { border-color: var(--cobalt); }
+
+    /* Range Scrubber */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--slider-track);
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--slider-thumb-border);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--slider-thumb-border);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       macOS-STYLE SYNTAX HIGHLIGHTED CODE PANEL
+       ========================================================================= */
+    .code-panel {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      box-shadow: var(--card-shadow);
+    }
+    .code-panel-header {
+      background-color: var(--bg-code-header);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-line {
+      display: flex;
+      align-items: flex-start;
+      padding: 2.5px 14px;
+      border-left: 3px solid transparent;
+      font-size: 12.5px;
+      line-height: 1.65;
+      white-space: pre;
+    }
+    .code-line-active {
+      background-color: var(--code-line-bg);
+      border-left-color: var(--code-line-bar);
+    }
+    .code-lnum {
+      width: 24px;
+      flex-shrink: 0;
+      user-select: none;
+      color: var(--code-muted);
+      text-align: right;
+      margin-right: 14px;
+    }
+    .syn-kw { color: var(--syn-kw); font-weight: 600; }
+    .syn-fn { color: var(--syn-fn); font-weight: 700; }
+    .syn-num { color: var(--syn-num); }
+    .syn-cmt { color: var(--syn-cmt); font-style: italic; }
+
+    /* =========================================================================
+       FIXED-HEIGHT SYMMETRICAL CONVERSIONS WORKSPACE + RIGHT SCROLLBAR
+       ========================================================================= */
+    .conv-workspace {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      height: 520px;
+    }
+    .conv-stack-card {
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .conv-stack-well {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      padding: 14px;
+      background-color: var(--bg-elevated);
+      border: 2px dashed var(--border-pill);
+      border-radius: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+    .conv-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 520px;
+      min-height: 0;
+    }
+    .conv-explain-card { flex: 0 0 auto; }
+    .conv-trace-card {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Always-Accessible Themed Right Vertical Scrollbar */
+    .trace-table-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      background-color: var(--bg-card);
+    }
+    .trace-table-scroll::-webkit-scrollbar,
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .trace-table-scroll::-webkit-scrollbar-track,
+    .custom-scroll::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-left: 1px solid var(--border-main);
+    }
+    .trace-table-scroll::-webkit-scrollbar-thumb,
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 9999px;
+      border: 2px solid var(--scroll-track);
+    }
+    .trace-table-scroll::-webkit-scrollbar-thumb:hover,
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    /* Opaque Sticky Headers inside Trace Table */
+    .trace-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background-color: var(--bg-elevated); /* 100% Solid Opaque */
+      color: var(--text-muted);
+      border-bottom: 1.5px solid var(--border-main);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 9px 12px;
+      white-space: nowrap;
+    }
+    .trace-table tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+    .trace-row-active {
+      background-color: var(--action-soft);
+    }
+    .trace-row-active td:first-child {
+      border-left: 3px solid var(--action);
+    }
+
+    @media (max-width: 959px) {
+      .conv-workspace {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+      .conv-stack-card { height: 310px; }
+      .conv-right-col { height: auto; }
+      .conv-trace-card {
+        height: 320px;
+        flex: none;
+      }
+    }
+
+    @keyframes stackPopIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stack-block-anim { animation: stackPopIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       100% SOLID OPAQUE STICKY TOP NAVIGATION HEADER
+       ========================================================================= -->
+  <header class="solid-top-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+             style="background-color: var(--cobalt); color: var(--cobalt-text);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="17" x2="14" y2="17"></line>
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-strong">DSA Visual Studio</h1>
+          <p class="text-[11px] font-medium text-muted">Interactive Algorithms &amp; Data Structures Lab</p>
+        </div>
+      </div>
+
+      <!-- Center Segmented 3-Column Navigation -->
+      <nav aria-label="Primary Sections" class="surface-pill flex items-center p-1 rounded-2xl gap-1 overflow-x-auto max-w-full">
+        <button id="mainTab-sorting" onclick="switchMainTab('sorting')"
+                class="nav-pill-active px-4 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all">
+          1. Sorting
+        </button>
+        <button id="mainTab-conversions" onclick="switchMainTab('conversions')"
+                class="nav-pill-idle px-4 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all">
+          2. Prefix / Postfix / Infix
+        </button>
+        <button id="mainTab-avl" onclick="switchMainTab('avl')"
+                class="nav-pill-idle px-4 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all">
+          3. AVL Tree
+        </button>
+      </nav>
+
+      <!-- Right Theme Switcher Button -->
+      <button id="themeToggleBtn" onclick="toggleTheme()"
+              class="surface-pill px-3.5 py-2 rounded-2xl flex items-center gap-2.5 text-xs font-bold text-main hover:opacity-90 transition-all shrink-0"
+              aria-label="Toggle Midnight Dark or Warm Light Theme">
+        <span id="themeSwatches" class="flex items-center -space-x-0.5"></span>
+        <span id="themeLabel">Midnight Dark</span>
+        <span id="themeIcon" class="text-sm leading-none" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN WORKSPACE CONTAINER
+       ========================================================================= -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- =======================================================================
+         MODULE 1: SORTING ALGORITHMS
+         ======================================================================= -->
+    <section id="section-sorting" class="flex flex-col gap-5">
+      <!-- Unified Sorting Controls Card (Matches Screenshots) -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <!-- Row 1: Segmented Algorithm Tabs + Complexity Pill -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="surface-pill inline-flex flex-wrap items-center p-1 rounded-xl gap-1">
+            <button id="sortTab-insertion" onclick="selectSortAlgo('insertion')" class="subtab-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Insertion Sort</button>
+            <button id="sortTab-selection" onclick="selectSortAlgo('selection')" class="subtab-idle px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Selection Sort</button>
+            <button id="sortTab-quick" onclick="selectSortAlgo('quick')" class="subtab-idle px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Quick Sort</button>
+            <button id="sortTab-merge" onclick="selectSortAlgo('merge')" class="subtab-idle px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Merge Sort</button>
+            <button id="sortTab-heap" onclick="selectSortAlgo('heap')" class="subtab-idle px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Heap Sort</button>
+          </div>
+          <div id="sortComplexityBadge" class="surface-pill rounded-full px-4 py-1.5 text-xs font-mono flex flex-wrap items-center gap-2 text-muted"></div>
+        </div>
+
+        <!-- Row 2: Presets + Randomize + Custom Array Input & Load -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Presets:</span>
+            <button onclick="loadSortPreset([6,5,12,10,9,1])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[6, 5, 12, 10, 9, 1]</button>
+            <button onclick="loadSortPreset([72,50,10,44,20,8,15])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[72, 50, 10, 44, 20, 8, 15]</button>
+            <button onclick="loadSortPreset([9,4,3,8,10,2,5])" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-mono">[9, 4, 3, 8, 10, 2, 5]</button>
+            <button onclick="randomizeSortArray()" class="btn-cobalt px-3.5 py-1.5 rounded-xl text-xs">Randomize</button>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="sortArrayInput" type="text" value="6, 5, 12, 10, 9, 1"
+                   placeholder="Up to 10 integers..."
+                   class="input-studio px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono flex-1 sm:w-56" />
+            <button onclick="applyCustomSortArray()" class="btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm">Load</button>
+          </div>
+        </div>
+
+        <div id="sortErrorMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"
+             style="background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text);"></div>
+
+        <!-- Row 3: Playback Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <button onclick="sortReset()" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Reset</button>
+            <button id="sortPrevBtn" onclick="sortStep(-1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">&larr; Back</button>
+            <button id="sortPlayBtn" onclick="sortTogglePlay()" class="btn-action px-5 py-1.5 rounded-xl text-xs min-w-[78px]">Play</button>
+            <button id="sortNextBtn" onclick="sortStep(1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Step &rarr;</button>
+          </div>
+
+          <div class="flex items-center gap-3 flex-1 min-w-[210px] max-w-md">
+            <span id="sortStepBadge" class="surface-pill px-3 py-1.5 rounded-xl text-xs font-mono font-semibold whitespace-nowrap text-main">Step 0 / 0</span>
+            <input id="sortScrubber" type="range" min="0" max="0" value="0" oninput="sortJumpTo(Number(this.value))" class="studio-slider flex-1" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Speed:</span>
+            <div class="surface-pill inline-flex p-1 rounded-xl gap-0.5">
+              <button onclick="setSortSpeed(0.5)" data-sort-speed="0.5" class="sort-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">0.5x</button>
+              <button onclick="setSortSpeed(1)" data-sort-speed="1" class="sort-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: var(--action); color: var(--action-text);">1x</button>
+              <button onclick="setSortSpeed(2)" data-sort-speed="2" class="sort-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">2x</button>
+              <button onclick="setSortSpeed(4)" data-sort-speed="4" class="sort-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">4x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sorting Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Code Editor + Live Variables / Call Stack -->
+        <div class="lg:col-span-5 flex flex-col gap-5 min-w-0">
+          <!-- macOS Code Viewer -->
+          <div class="code-panel rounded-2xl overflow-hidden">
+            <div class="code-panel-header px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-3 h-3 rounded-full" style="background-color:#FF5F56;"></span>
+                  <span class="w-3 h-3 rounded-full" style="background-color:#FFBD2E;"></span>
+                  <span class="w-3 h-3 rounded-full" style="background-color:#27C93F;"></span>
+                </div>
+                <span id="sortCodeTitle" class="text-xs sm:text-sm font-mono font-bold truncate" style="color:var(--code-text);">InsertionSort.java</span>
+              </div>
+              <span id="sortCodeSig" class="px-3 py-1 rounded-full text-[11px] font-mono font-extrabold shrink-0"
+                    style="background-color: var(--action); color: var(--action-text);">insertionSort(arr)</span>
+            </div>
+            <div id="sortCodeBody" class="py-3 font-mono overflow-x-auto max-h-[380px] custom-scroll"></div>
+          </div>
+
+          <!-- Live Variables or Call Stack -->
+          <div class="surface-card rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-soft);">
+              <h2 id="sortStateTitle" class="text-xs font-extrabold uppercase tracking-wider text-strong">LIVE VARIABLES</h2>
+              <div class="flex items-center gap-2 text-[11px] font-mono">
+                <span class="surface-pill px-2.5 py-1 rounded-lg text-muted">Comparisons: <strong id="sortCmpCount" class="text-strong">0</strong></span>
+                <span class="surface-pill px-2.5 py-1 rounded-lg text-muted"><span id="sortOpLabel">Shifts</span>: <strong id="sortOpCount" class="text-strong">0</strong></span>
+              </div>
+            </div>
+            <div id="sortStateBody" class="flex flex-wrap gap-2 max-h-[210px] overflow-y-auto custom-scroll"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Status Narration + Array arr[] + Tailored Bottom Panel -->
+        <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
+          <!-- Narration Card -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--status-dot);"></span>
+                <span id="sortPhaseBadge" class="text-xs font-mono font-extrabold uppercase tracking-wider" style="color: var(--status-label);">READY</span>
+              </div>
+              <span class="text-[11px] font-medium text-muted">Space: Play/Pause &bull; &larr;/&rarr;: Step &bull; R: Reset</span>
+            </div>
+            <p id="sortNarration" class="text-sm sm:text-[15px] font-medium text-main min-h-[44px] leading-relaxed"></p>
+          </div>
+
+          <!-- Primary Array arr[] Card -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">ARRAY <span class="font-mono" style="color:var(--cobalt-bright);">arr[]</span></h2>
+                <span id="sortSubRangeBadge" class="surface-pill px-2.5 py-0.5 rounded-lg text-[11px] font-mono text-muted">[0 .. 5]</span>
+              </div>
+              <div id="sortLegend" class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-muted"></div>
+            </div>
+            <div id="sortArrayVisual" class="flex flex-wrap items-center justify-center gap-3 pt-7 pb-5 px-2 min-h-[145px]"></div>
+          </div>
+
+          <!-- Algorithm-Specific Bottom Card -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="sortSecondaryTitle" class="text-xs font-extrabold uppercase tracking-wider text-strong">Auxiliary View</h2>
+              <span id="sortSecondaryHint" class="text-[11px] font-mono text-muted"></span>
+            </div>
+            <div id="sortSecondaryBody" class="w-full overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 2: PREFIX / POSTFIX / INFIX CONVERSIONS
+         ======================================================================= -->
+    <section id="section-conversions" class="hidden flex-col gap-4">
+      <!-- Conversion Controls Card -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+        <!-- Row 1: 6 Conversion Sub-Tabs + Cheat Sheet Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="surface-pill inline-flex flex-wrap items-center p-1 rounded-xl gap-1">
+            <button id="convTab-in2post" onclick="selectConvMode('in2post')" class="subtab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Infix &rarr; Postfix</button>
+            <button id="convTab-in2pre" onclick="selectConvMode('in2pre')" class="subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Infix &rarr; Prefix</button>
+            <button id="convTab-post2in" onclick="selectConvMode('post2in')" class="subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Postfix &rarr; Infix</button>
+            <button id="convTab-pre2in" onclick="selectConvMode('pre2in')" class="subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Prefix &rarr; Infix</button>
+            <button id="convTab-post2pre" onclick="selectConvMode('post2pre')" class="subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Postfix &rarr; Prefix</button>
+            <button id="convTab-pre2post" onclick="selectConvMode('pre2post')" class="subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all">Prefix &rarr; Postfix</button>
+          </div>
+          <button onclick="toggleCheatSheet(true)" class="btn-cobalt px-3.5 py-1.5 rounded-xl text-xs">Precedence &amp; Traps</button>
+        </div>
+
+        <!-- Row 2: Tricky Presets + Custom Expression & Trace -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Tricky Presets:</span>
+            <div id="convPresetsWrap" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="convExprInput" type="text" value="A+B^C^D*E"
+                   placeholder="Enter expression..."
+                   class="input-studio px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono flex-1 sm:w-64" />
+            <button onclick="runCustomConversion()" class="btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm">Trace</button>
+          </div>
+        </div>
+
+        <div id="convErrorMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"
+             style="background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text);"></div>
+
+        <!-- Row 3: Playback Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <button onclick="convReset()" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Reset</button>
+            <button id="convPrevBtn" onclick="convStep(-1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">&larr; Back</button>
+            <button id="convPlayBtn" onclick="convTogglePlay()" class="btn-action px-5 py-1.5 rounded-xl text-xs min-w-[78px]">Play</button>
+            <button id="convNextBtn" onclick="convStep(1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Step &rarr;</button>
+          </div>
+
+          <div class="flex items-center gap-3 flex-1 min-w-[210px] max-w-md">
+            <span id="convStepBadge" class="surface-pill px-3 py-1.5 rounded-xl text-xs font-mono font-semibold whitespace-nowrap text-main">Step 0 / 0</span>
+            <input id="convScrubber" type="range" min="0" max="0" value="0" oninput="convJumpTo(Number(this.value))" class="studio-slider flex-1" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Speed:</span>
+            <div class="surface-pill inline-flex p-1 rounded-xl gap-0.5">
+              <button onclick="setConvSpeed(0.5)" data-conv-speed="0.5" class="conv-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">0.5x</button>
+              <button onclick="setConvSpeed(1)" data-conv-speed="1" class="conv-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: var(--action); color: var(--action-text);">1x</button>
+              <button onclick="setConvSpeed(2)" data-conv-speed="2" class="conv-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">2x</button>
+              <button onclick="setConvSpeed(4)" data-conv-speed="4" class="conv-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">4x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Pipeline Bar (Visible ONLY for Infix -> Prefix) -->
+      <div id="convPrefixPipeline" class="hidden surface-card rounded-2xl p-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="surface-pill rounded-xl p-3">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-muted mb-1">Step 1: Reverse &amp; Swap Brackets</div>
+            <div id="pipeStep1Val" class="font-mono font-bold text-strong break-all">&mdash;</div>
+          </div>
+          <div class="surface-pill rounded-xl p-3">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-muted mb-1">Step 2: Modified Postfix (Flipped Assoc)</div>
+            <div id="pipeStep2Val" class="font-mono font-bold text-strong break-all">&mdash;</div>
+          </div>
+          <div class="surface-pill rounded-xl p-3">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-muted mb-1">Step 3: Reverse Output &rarr; Prefix</div>
+            <div id="pipeStep3Val" class="font-mono font-bold break-all" style="color: var(--action);">&mdash;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Token Stream Card -->
+      <div class="surface-card rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">INPUT TOKEN STREAM</h2>
+            <span id="convScanDirBadge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--cobalt-soft); color: var(--cobalt-bright);">Scan: Left &rarr; Right</span>
+          </div>
+          <span id="convStackTypeBadge" class="surface-pill text-[11px] font-mono px-2.5 py-0.5 rounded-lg text-muted">Operator Stack</span>
+        </div>
+        <div id="convTokenStream" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <!-- Symmetrical Fixed-Height Two-Column Workspace (520px desktop, 320px trace table mobile) -->
+      <div class="conv-workspace">
+        <!-- Left: Visual Stack -->
+        <div class="surface-card rounded-2xl p-4 conv-stack-card gap-3">
+          <div class="flex items-center justify-between shrink-0">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">VISUAL STACK</h2>
+            <span id="convStackActionBadge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-lg"
+                  style="background-color: var(--action-soft); color: var(--action);">Ready</span>
+          </div>
+          <div id="convVisualStack" class="conv-stack-well"></div>
+          <div class="text-center text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-muted shrink-0">BOTTOM OF STACK</div>
+        </div>
+
+        <!-- Right: Explanation/Output + Fixed-Height Scrollable Exam-Style Step Trace Table -->
+        <div class="conv-right-col">
+          <!-- Step Explanation + Live Output -->
+          <div class="surface-card rounded-2xl p-4 conv-explain-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--status-dot);"></span>
+                <span id="convRuleTitle" class="text-xs font-mono font-extrabold uppercase tracking-wider" style="color: var(--status-label);">READY</span>
+              </div>
+              <span id="convTrapBadge" class="hidden text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full"
+                    style="background-color: var(--action); color: var(--action-text);">Exam Trap</span>
+            </div>
+            <p id="convExplanation" class="text-sm sm:text-[15px] text-main font-medium leading-relaxed min-h-[44px]"></p>
+            <div class="surface-pill rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted shrink-0">LIVE OUTPUT:</span>
+              <span id="convOutputValue" class="font-mono text-base sm:text-lg font-extrabold tracking-wider text-right break-all" style="color: var(--action);">&mdash;</span>
+            </div>
+          </div>
+
+          <!-- Fixed-Height Exam-Style Step Trace Table with Sticky Headers & Internal Auto-Scroll -->
+          <div class="surface-card rounded-2xl conv-trace-card">
+            <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
+                 style="background-color: var(--bg-elevated); border-color: var(--border-main);">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">EXAM-STYLE STEP TRACE TABLE</h2>
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline text-[11px] font-medium text-muted">Auto-updates per step</span>
+                <span id="convRowCountPill" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border"
+                      style="background-color: var(--bg-card); border-color: var(--border-pill); color: var(--text-main);">1 / 1 rows</span>
+              </div>
+            </div>
+            <div id="convTraceScroll" class="trace-table-scroll">
+              <table class="trace-table w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr>
+                    <th class="w-12">#</th>
+                    <th class="w-20">Symbol</th>
+                    <th>Stack (Bottom &rarr; Top)</th>
+                    <th>Output / Top</th>
+                    <th>Rule Applied</th>
+                  </tr>
+                </thead>
+                <tbody id="convTraceBody" class="font-mono text-[12px]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 3: AVL TREE VISUALIZER
+         ======================================================================= -->
+    <section id="section-avl" class="hidden flex-col gap-5">
+      <!-- Operations & Playback Controls Card -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="avlValInput" type="number" placeholder="Key (e.g. 25)"
+                   class="input-studio px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono w-32" />
+            <button onclick="avlHandleInsert()" class="btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm">+ Insert</button>
+            <button onclick="avlHandleDelete()" class="btn-cobalt px-3.5 py-1.5 rounded-xl text-xs sm:text-sm">&minus; Delete</button>
+            <button onclick="avlClear()" class="btn-ghost px-3 py-1.5 rounded-xl text-xs">Clear Tree</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-muted mr-1">Sequences:</span>
+            <button onclick="avlLoadSequence([3,2,1,4,5,6,7,16,15])" class="btn-ghost px-2.5 py-1.5 rounded-xl text-[11px] font-mono">3, 2, 1, 4, 5, 6, 7, 16, 15</button>
+            <button onclick="avlLoadSequence([63,9,19,70,80,15,65,64])" class="btn-ghost px-2.5 py-1.5 rounded-xl text-[11px] font-mono">63, 9, 19, 70, 80, 15, 65, 64</button>
+            <button onclick="avlLoadSequence([14,17,11,7,53,4,13,12,8,60,19])" class="btn-ghost px-2.5 py-1.5 rounded-xl text-[11px] font-mono">14, 17, 11, 7, 53, 4, 13, 12, 8, 60, 19</button>
+          </div>
+        </div>
+
+        <div id="avlErrorMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"
+             style="background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text);"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <button onclick="avlResetPlayback()" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Reset</button>
+            <button id="avlPrevBtn" onclick="avlStep(-1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">&larr; Back</button>
+            <button id="avlPlayBtn" onclick="avlTogglePlay()" class="btn-action px-5 py-1.5 rounded-xl text-xs min-w-[78px]">Play</button>
+            <button id="avlNextBtn" onclick="avlStep(1)" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs">Step &rarr;</button>
+          </div>
+
+          <div class="flex items-center gap-3 flex-1 min-w-[210px] max-w-md">
+            <span id="avlStepBadge" class="surface-pill px-3 py-1.5 rounded-xl text-xs font-mono font-semibold whitespace-nowrap text-main">Step 0 / 0</span>
+            <input id="avlScrubber" type="range" min="0" max="0" value="0" oninput="avlJumpTo(Number(this.value))" class="studio-slider flex-1" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Speed:</span>
+            <div class="surface-pill inline-flex p-1 rounded-xl gap-0.5">
+              <button onclick="setAvlSpeed(0.5)" data-avl-speed="0.5" class="avl-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">0.5x</button>
+              <button onclick="setAvlSpeed(1)" data-avl-speed="1" class="avl-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: var(--action); color: var(--action-text);">1x</button>
+              <button onclick="setAvlSpeed(2)" data-avl-speed="2" class="avl-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">2x</button>
+              <button onclick="setAvlSpeed(4)" data-avl-speed="4" class="avl-speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold text-muted">4x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVL Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Code Panel + Scrollable Rotation History Log -->
+        <div class="lg:col-span-5 flex flex-col gap-5 min-w-0">
+          <!-- macOS Code Viewer -->
+          <div class="code-panel rounded-2xl overflow-hidden">
+            <div class="code-panel-header px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-3 h-3 rounded-full" style="background-color:#FF5F56;"></span>
+                  <span class="w-3 h-3 rounded-full" style="background-color:#FFBD2E;"></span>
+                  <span class="w-3 h-3 rounded-full" style="background-color:#27C93F;"></span>
+                </div>
+                <span class="text-xs sm:text-sm font-mono font-bold" style="color:var(--code-text);">AVLTree.java</span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono font-extrabold"
+                    style="background-color: var(--action); color: var(--action-text);">rebalance(node)</span>
+            </div>
+            <div id="avlCodeBody" class="py-3 font-mono overflow-x-auto max-h-[340px] custom-scroll"></div>
+          </div>
+
+          <!-- Rotation History Log -->
+          <div class="surface-card rounded-2xl overflow-hidden flex flex-col h-[270px]">
+            <div class="px-4 py-2.5 border-b flex items-center justify-between shrink-0"
+                 style="background-color: var(--bg-elevated); border-color: var(--border-main);">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">ROTATION &amp; OPERATION LOG</h2>
+              <span id="avlLogCount" class="text-[11px] font-mono text-muted">0 entries</span>
+            </div>
+            <div id="avlLogScroll" class="trace-table-scroll p-3 flex flex-col gap-1.5 text-xs font-mono"></div>
+          </div>
+        </div>
+
+        <!-- Right: Narration + SVG AVL Canvas + Live Traversals Bar -->
+        <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
+          <!-- Narration Banner -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--status-dot);"></span>
+                <span id="avlActionBadge" class="text-xs font-mono font-extrabold uppercase tracking-wider" style="color: var(--status-label);">AVL TREE READY</span>
+              </div>
+              <span id="avlRotationBadge" class="text-[11px] font-mono font-bold px-3 py-0.5 rounded-full border"
+                    style="background-color: var(--sorted-bg); border-color: var(--sorted-border); color: var(--sorted-text);">Balanced</span>
+            </div>
+            <p id="avlExplanation" class="text-sm sm:text-[15px] font-medium text-main min-h-[44px] leading-relaxed"></p>
+          </div>
+
+          <!-- Interactive SVG Tree Canvas -->
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-strong">INTERACTIVE AVL TREE CANVAS</h2>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-muted">
+                <span><strong class="text-strong">h</strong> = Height</span>
+                <span><strong style="color:var(--cobalt-bright);">BF</strong> = h(L)&minus;h(R)</span>
+                <span class="px-2 py-0.5 rounded-md font-bold" style="background-color:var(--danger-bg);color:var(--danger-text);">|BF| &ge; 2 Unbalanced</span>
+              </div>
+            </div>
+            <div class="surface-pill w-full h-[390px] rounded-xl overflow-auto custom-scroll flex items-center justify-center">
+              <svg id="avlSvg" class="w-full h-full min-w-[540px]" viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+          </div>
+
+          <!-- Live Traversals Bar -->
+          <div class="surface-card rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs font-mono">
+            <div class="surface-pill rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--sorted-text);">Inorder (Sorted)</span>
+              <span id="avlInorder" class="font-bold text-strong break-all">&mdash;</span>
+            </div>
+            <div class="surface-pill rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Preorder</span>
+              <span id="avlPreorder" class="text-main break-all">&mdash;</span>
+            </div>
+            <div class="surface-pill rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Postorder</span>
+              <span id="avlPostorder" class="text-main break-all">&mdash;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       PRECEDENCE & TRAPS CHEAT SHEET MODAL
+       ========================================================================= -->
+  <div id="cheatSheetModal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4"
+       style="background-color: rgba(3, 4, 7, 0.7);" onclick="if(event.target === this) toggleCheatSheet(false)">
+    <div class="surface-card rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between"
+           style="background-color: var(--bg-elevated); border-color: var(--border-main);">
+        <div>
+          <h3 class="text-base font-extrabold text-strong">Precedence, Associativity &amp; Exam Traps</h3>
+          <p class="text-xs text-muted">Complete stack collision rules for all 6 expression conversion models</p>
+        </div>
+        <button onclick="toggleCheatSheet(false)" class="btn-ghost px-3 py-1.5 rounded-xl text-xs">Close &times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll flex flex-col gap-5 text-xs sm:text-sm">
+        <div>
+          <h4 class="font-extrabold uppercase text-xs tracking-wider mb-2" style="color: var(--cobalt-bright);">1. Precedence &amp; Associativity</h4>
+          <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-main);">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead style="background-color: var(--bg-elevated);">
+                <tr class="border-b" style="border-color: var(--border-main);">
+                  <th class="px-3 py-2 font-bold">Operator</th>
+                  <th class="px-3 py-2 font-bold">Precedence</th>
+                  <th class="px-3 py-2 font-bold">Associativity</th>
+                  <th class="px-3 py-2 font-bold">Grouping</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono divide-y" style="border-color: var(--border-soft);">
+                <tr><td class="px-3 py-2 font-bold">^ (Exponent)</td><td class="px-3 py-2">3 (Highest)</td><td class="px-3 py-2 font-bold" style="color: var(--action);">Right to Left</td><td class="px-3 py-2">A ^ (B ^ C)</td></tr>
+                <tr><td class="px-3 py-2 font-bold">* , / , %</td><td class="px-3 py-2">2 (Medium)</td><td class="px-3 py-2">Left to Right</td><td class="px-3 py-2">(A / B) * C</td></tr>
+                <tr><td class="px-3 py-2 font-bold">+ , -</td><td class="px-3 py-2">1 (Lowest)</td><td class="px-3 py-2">Left to Right</td><td class="px-3 py-2">(A - B) + C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold uppercase text-xs tracking-wider mb-2" style="color: var(--cobalt-bright);">2. Stack Collision Matrix (Postfix vs. Reversed Prefix)</h4>
+          <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-main);">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead style="background-color: var(--bg-elevated);">
+                <tr class="border-b" style="border-color: var(--border-main);">
+                  <th class="px-3 py-2 font-bold">Stack Top vs. Incoming</th>
+                  <th class="px-3 py-2 font-bold">Infix &rarr; Postfix</th>
+                  <th class="px-3 py-2 font-bold">Infix &rarr; Prefix (Step 2)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-soft);">
+                <tr>
+                  <td class="px-3 py-2 font-semibold">Equal Left-Assoc (<code class="font-mono">+/-</code>, <code class="font-mono">*//</code>)</td>
+                  <td class="px-3 py-2 font-bold">POP existing, then push</td>
+                  <td class="px-3 py-2 font-bold" style="color: var(--action);">STAY TOGETHER (Flipped!)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold">Equal Right-Assoc (<code class="font-mono">^</code> vs <code class="font-mono">^</code>)</td>
+                  <td class="px-3 py-2 font-bold" style="color: var(--action);">STAY TOGETHER (<code class="font-mono">^ ^</code>)</td>
+                  <td class="px-3 py-2 font-bold">POP existing <code class="font-mono">^</code>, then push (Flipped!)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold">Higher on Stack, Lower Incoming</td>
+                  <td class="px-3 py-2">Keep popping (while loop)</td>
+                  <td class="px-3 py-2">Keep popping (while loop)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-pill rounded-xl p-3.5">
+          <h4 class="font-extrabold uppercase text-xs tracking-wider mb-1.5" style="color: var(--cobalt-bright);">3. Operand Stack Pop Order</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-main">
+            <li><strong>Postfix &rarr; Infix / Prefix (Left &rarr; Right):</strong> 1st pop = <code class="font-mono font-bold">op2</code>, 2nd pop = <code class="font-mono font-bold">op1</code> &rarr; push <code class="font-mono">(op1 op op2)</code> or <code class="font-mono">op op1 op2</code>.</li>
+            <li><strong>Prefix &rarr; Infix / Postfix (Right &rarr; Left):</strong> 1st pop = <code class="font-mono font-bold">op1</code>, 2nd pop = <code class="font-mono font-bold">op2</code> &rarr; push <code class="font-mono">(op1 op op2)</code> or <code class="font-mono">op1 op2 op</code>.</li>
+            <li><strong>Validity Check:</strong> A valid binary expression with <em>N</em> operands must have exactly <em>N &minus; 1</em> operators.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       0. THEME, SYNTAX HIGHLIGHTING & NAVIGATION
+       ========================================================================= */
+    const THEME_KEY = 'dsa-studio-theme';
+    let currentMainTab = 'sorting';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Tokenizes raw Java code cleanly so HTML entities and syntax spans never conflict.
+     */
+    function highlightJavaLine(rawLine) {
+      const commentIdx = rawLine.indexOf('//');
+      const codePart = commentIdx >= 0 ? rawLine.slice(0, commentIdx) : rawLine;
+      const commentPart = commentIdx >= 0 ? rawLine.slice(commentIdx) : '';
+
+      const kwSet = new Set(['void', 'int', 'for', 'while', 'if', 'else', 'return', 'new', 'Node']);
+      const fnSet = new Set([
+        'insertionSort', 'selectionSort', 'quickSort', 'partition', 'mergeSort', 'merge', 'heapSort', 'heapify', 'swap',
+        'insert', 'updateHeight', 'getBalance', 'rightRotate', 'leftRotate'
+      ]);
+
+      const tokenRegex = /([A-Za-z_][A-Za-z0-9_]*|\d+|[^A-Za-z0-9_]+)/g;
+      let html = '';
+      let match;
+      while ((match = tokenRegex.exec(codePart)) !== null) {
+        const tok = match[0];
+        if (kwSet.has(tok)) {
+          html += `<span class="syn-kw">${escapeHtml(tok)}</span>`;
+        } else if (fnSet.has(tok)) {
+          html += `<span class="syn-fn">${escapeHtml(tok)}</span>`;
+        } else if (/^\d+$/.test(tok)) {
+          html += `<span class="syn-num">${escapeHtml(tok)}</span>`;
+        } else {
+          html += escapeHtml(tok);
+        }
+      }
+      if (commentPart) {
+        html += `<span class="syn-cmt">${escapeHtml(commentPart)}</span>`;
+      }
+      return html;
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('theme-dark', isDark);
+      document.documentElement.classList.toggle('theme-light', !isDark);
+
+      document.getElementById('themeLabel').textContent = isDark ? 'Midnight Dark' : 'Warm Light';
+      document.getElementById('themeIcon').innerHTML = isDark ? '&#9790;' : '&#9728;';
+      document.getElementById('themeSwatches').innerHTML = isDark
+        ? `<span class="w-3 h-3 rounded-full border border-slate-700" style="background:#030407;"></span>
+           <span class="w-3 h-3 rounded-full" style="background:#1D63ED;"></span>
+           <span class="w-3 h-3 rounded-full" style="background:#D4FF24;"></span>`
+        : `<span class="w-3 h-3 rounded-full" style="background:#4E342E;"></span>
+           <span class="w-3 h-3 rounded-full" style="background:#CC5500;"></span>`;
+
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+
+      if (currentMainTab === 'sorting') renderSortCurrent();
+      if (currentMainTab === 'conversions') renderConvCurrent(false);
+      if (currentMainTab === 'avl') renderAvlCurrent();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('theme-dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function switchMainTab(tab) {
+      stopSortPlay();
+      stopConvPlay();
+      stopAvlPlay();
+      currentMainTab = tab;
+
+      ['sorting', 'conversions', 'avl'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`mainTab-${t}`);
+        const active = t === tab;
+        sec.classList.toggle('hidden', !active);
+        sec.classList.toggle('flex', active);
+        btn.className = active
+          ? 'nav-pill-active px-4 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all'
+          : 'nav-pill-idle px-4 py-1.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all';
+      });
+
+      if (tab === 'sorting') renderSortCurrent();
+      if (tab === 'conversions') renderConvCurrent(false);
+      if (tab === 'avl') renderAvlCurrent();
+    }
+
+    function toggleCheatSheet(show) {
+      document.getElementById('cheatSheetModal').classList.toggle('hidden', !show);
+    }
+
+    /* =========================================================================
+       1. SORTING ENGINE (INSERTION, SELECTION, QUICK, MERGE)
+       ========================================================================= */
+    const SORT_META = {
+      insertion: {
+        file: 'InsertionSort.java',
+        sig: 'insertionSort(arr)',
+        opLabel: 'Shifts',
+        best: 'O(N)', avgWorst: 'O(N²)', space: 'O(1)',
+        code: [
+          'void insertionSort(int[] arr) {',
+          '    int n = arr.length;',
+          '    for (int i = 1; i < n; i++) {',
+          '        int key = arr[i];',
+          '        int j = i - 1;',
+          '        while (j >= 0 && arr[j] > key) {',
+          '            arr[j + 1] = arr[j];',
+          '            j--;',
+          '        }',
+          '        arr[j + 1] = key;',
+          '    }',
+          '}'
+        ]
+      },
+      selection: {
+        file: 'SelectionSort.java',
+        sig: 'selectionSort(arr)',
+        opLabel: 'Swaps',
+        best: 'O(N²)', avgWorst: 'O(N²)', space: 'O(1)',
+        code: [
+          'void selectionSort(int[] arr) {',
+          '    int n = arr.length;',
+          '    for (int i = 0; i < n - 1; i++) {',
+          '        int minIdx = i;',
+          '        for (int j = i + 1; j < n; j++) {',
+          '            if (arr[j] < arr[minIdx]) {',
+          '                minIdx = j;',
+          '            }',
+          '        }',
+          '        swap(arr, i, minIdx);',
+          '    }',
+          '}'
+        ]
+      },
+      quick: {
+        file: 'QuickSort.java',
+        sig: 'quickSort(arr, low, high)',
+        opLabel: 'Swaps',
+        best: 'O(N log N)', avgWorst: 'O(N log N) / O(N²)', space: 'O(log N)',
+        code: [
+          'void quickSort(int[] arr, int low, int high) {',
+          '    if (low < high) {',
+          '        int p = partition(arr, low, high);',
+          '        quickSort(arr, low, p - 1);',
+          '        quickSort(arr, p + 1, high);',
+          '    }',
+          '}',
+          'int partition(int[] arr, int low, int high) {',
+          '    int pivot = arr[high], i = low - 1;',
+          '    for (int j = low; j < high; j++) {',
+          '        if (arr[j] <= pivot) {',
+          '            i++; swap(arr, i, j);',
+          '        }',
+          '    }',
+          '    swap(arr, i + 1, high);',
+          '    return i + 1;',
+          '}'
+        ]
+      },
+      merge: {
+        file: 'MergeSort.java',
+        sig: 'mergeSort(a, p, r)',
+        opLabel: 'Writes',
+        best: 'O(N log N)', avgWorst: 'O(N log N)', space: 'O(N)',
+        code: [
+          'void mergeSort(int[] a, int p, int r) {',
+          '    if (p < r) {',
+          '        int q = p + (r - p) / 2;',
+          '        mergeSort(a, p, q);',
+          '        mergeSort(a, q + 1, r);',
+          '        merge(a, p, q, r);',
+          '    }',
+          '}',
+          'void merge(int[] a, int p, int q, int r) {',
+          '    int[] b = new int[r - p + 1];',
+          '    int i = p, j = q + 1, k = 0;',
+          '    while (i <= q && j <= r) {',
+          '        if (a[i] <= a[j]) b[k++] = a[i++];',
+          '        else b[k++] = a[j++];',
+          '    }',
+          '    while (i <= q) b[k++] = a[i++];',
+          '    while (j <= r) b[k++] = a[j++];',
+          '    for (int x = 0; x < b.length; x++) a[p + x] = b[x];',
+          '}'
+        ]
+      },
+      heap: {
+        file: 'HeapSort.java',
+        sig: 'heapSort(arr)',
+        opLabel: 'Swaps',
+        best: 'O(N log N)', avgWorst: 'O(N log N)', space: 'O(1)',
+        code: [
+          'void heapSort(int[] arr) {',
+          '  int n = arr.length;',
+          '  for (int i = n / 2 - 1; i >= 0; i--)',
+          '    heapify(arr, n, i);',
+          '  for (int i = n - 1; i > 0; i--) {',
+          '    swap(arr[0], arr[i]);',
+          '    heapify(arr, i, 0);',
+          '  }',
+          '}',
+          'void heapify(int[] arr, int n, int i) {',
+          '  int largest = i;',
+          '  int left = 2 * i + 1, right = 2 * i + 2;',
+          '  if (left < n && arr[left] > arr[largest]) largest = left;',
+          '  if (right < n && arr[right] > arr[largest]) largest = right;',
+          '  if (largest != i) {',
+          '    swap(arr[i], arr[largest]);',
+          '    heapify(arr, n, largest);',
+          '  }',
+          '}'
+        ]
+      }
+    };
+
+    const sortState = {
+      algo: 'insertion',
+      baseArr: [6, 5, 12, 10, 9, 1],
+      steps: [],
+      idx: 0,
+      playing: false,
+      timer: null,
+      speed: 1
+    };
+
+    function generateInsertionSteps(input) {
+      const a = [...input];
+      const n = a.length;
+      const steps = [];
+      let cmp = 0, shifts = 0;
+
+      const push = (line, phase, msg, extra = {}) => {
+        const vars = { n };
+        if (extra.i !== undefined) vars.i = extra.i;
+        if (extra.j !== undefined) vars.j = extra.j;
+        if (extra.key !== undefined && extra.key !== null) vars.key = extra.key;
+        steps.push({
+          arr: [...a], line, phase, msg, cmp, ops: shifts, vars,
+          pointers: extra.pointers || {},
+          sortedEnd: extra.sortedEnd ?? 1,
+          activeIdx: extra.activeIdx ?? -1,
+          compareIdx: extra.compareIdx ?? -1,
+          keyVal: extra.key ?? null
+        });
+      };
+
+      push(1, 'READY', `Initial array [${a.join(', ')}]. Element at index 0 (${a[0]}) begins as a 1-element sorted left partition.`, { sortedEnd: 1 });
+
+      for (let i = 1; i < n; i++) {
+        const key = a[i];
+        let j = i - 1;
+        push(4, 'PICK KEY', `Outer loop i = ${i}: pick key = arr[${i}] (${key}) as the held card to insert into sorted left [0..${i - 1}].`, {
+          i, j, key, sortedEnd: i, activeIdx: i, pointers: { [i]: ['i', 'key'] }
+        });
+
+        while (j >= 0) {
+          cmp++;
+          if (a[j] > key) {
+            push(6, 'COMPARE', `Compare arr[${j}] (${a[j]}) > key (${key}) → TRUE. Shift ${a[j]} one slot right.`, {
+              i, j, key, sortedEnd: i, compareIdx: j, pointers: { [j]: ['j'], [i]: ['i'] }
+            });
+            a[j + 1] = a[j];
+            shifts++;
+            push(7, 'SHIFT RIGHT', `Shifted arr[${j}] (${a[j]}) into arr[${j + 1}]. Decrement j to ${j - 1}.`, {
+              i, j: j - 1, key, sortedEnd: i, compareIdx: j + 1, pointers: { [j + 1]: ['shifted'] }
+            });
+            j--;
+          } else {
+            push(6, 'COMPARE', `Compare arr[${j}] (${a[j]}) > key (${key}) → FALSE. Found insertion spot at index ${j + 1}.`, {
+              i, j, key, sortedEnd: i, compareIdx: j, pointers: { [j]: ['j'] }
+            });
+            break;
+          }
+        }
+        a[j + 1] = key;
+        push(10, 'INSERT KEY', `Placed held key (${key}) into index ${j + 1}. Sorted left partition grows to [0..${i}].`, {
+          i, j, key, sortedEnd: i + 1, activeIdx: j + 1, pointers: { [j + 1]: ['placed'] }
+        });
+      }
+
+      push(12, 'SORTED', `Insertion Sort complete! Final sorted array: [${a.join(', ')}].`, { sortedEnd: n });
+      return steps;
+    }
+
+    function generateSelectionSteps(input) {
+      const a = [...input];
+      const n = a.length;
+      const steps = [];
+      let cmp = 0, swaps = 0;
+
+      const push = (line, phase, msg, extra = {}) => {
+        const vars = { n };
+        if (extra.i !== undefined) vars.i = extra.i;
+        if (extra.j !== undefined) vars.j = extra.j;
+        if (extra.minIdx !== undefined) vars.minIdx = extra.minIdx;
+        steps.push({
+          arr: [...a], line, phase, msg, cmp, ops: swaps, vars,
+          pointers: extra.pointers || {},
+          sortedEnd: extra.sortedEnd ?? 0,
+          activeIdx: extra.activeIdx ?? -1,
+          compareIdx: extra.compareIdx ?? -1,
+          minIdx: extra.minIdx ?? -1
+        });
+      };
+
+      push(1, 'READY', `Initial array [${a.join(', ')}]. Each pass selects the smallest unsorted value and swaps it to the front.`, { sortedEnd: 0 });
+
+      for (let i = 0; i < n - 1; i++) {
+        let minIdx = i;
+        push(4, 'SET MIN', `Pass i = ${i}: assume minIdx = ${i} (value ${a[i]}).`, {
+          i, minIdx, sortedEnd: i, activeIdx: i, pointers: { [i]: ['i', 'min'] }
+        });
+
+        for (let j = i + 1; j < n; j++) {
+          cmp++;
+          if (a[j] < a[minIdx]) {
+            minIdx = j;
+            push(7, 'NEW MIN', `arr[${j}] (${a[j]}) < previous minimum → update minIdx = ${j} (${a[j]}).`, {
+              i, j, minIdx, sortedEnd: i, activeIdx: j, pointers: { [i]: ['i'], [j]: ['j', 'min'] }
+            });
+          } else {
+            push(6, 'SCAN', `Compare arr[${j}] (${a[j]}) < arr[${minIdx}] (${a[minIdx]}) → FALSE. Keep minIdx = ${minIdx}.`, {
+              i, j, minIdx, sortedEnd: i, activeIdx: minIdx, compareIdx: j, pointers: { [i]: ['i'], [minIdx]: ['min'], [j]: ['j'] }
+            });
+          }
+        }
+
+        if (minIdx !== i) {
+          [a[i], a[minIdx]] = [a[minIdx], a[i]];
+          swaps++;
+          push(10, 'SWAP MIN', `Swapped arr[${i}] and arr[${minIdx}] → ${a[i]} is locked into sorted left [0..${i}].`, {
+            i, minIdx, sortedEnd: i + 1, activeIdx: i, compareIdx: minIdx, pointers: { [i]: ['locked'], [minIdx]: ['swapped'] }
+          });
+        } else {
+          push(10, 'LOCKED', `arr[${i}] (${a[i]}) is already the minimum — locked into sorted left [0..${i}].`, {
+            i, minIdx, sortedEnd: i + 1, activeIdx: i, pointers: { [i]: ['locked'] }
+          });
+        }
+      }
+
+      push(12, 'SORTED', `Selection Sort complete! Final sorted array: [${a.join(', ')}].`, { sortedEnd: n });
+      return steps;
+    }
+
+    function generateQuickSteps(input) {
+      const a = [...input];
+      const n = a.length;
+      const steps = [];
+      let cmp = 0, swaps = 0;
+      const fixedSet = new Set();
+      const stack = [];
+      const treeNodes = [];
+      let nodeCounter = 0;
+
+      const push = (line, phase, msg, extra = {}) => {
+        steps.push({
+          arr: [...a], line, phase, msg, cmp, ops: swaps,
+          callStack: stack.map(f => ({ ...f })),
+          pointers: extra.pointers || {},
+          fixedIndices: [...fixedSet],
+          range: extra.range || [0, n - 1],
+          pivotIdx: extra.pivotIdx ?? -1,
+          compareIdx: extra.compareIdx ?? -1,
+          activeIdx: extra.activeIdx ?? -1,
+          partitionInfo: extra.partitionInfo || null,
+          tree: treeNodes.map(nd => ({ ...nd })),
+          activeTreeId: extra.activeTreeId ?? -1
+        });
+      };
+
+      function qs(low, high, parentId) {
+        const myId = nodeCounter++;
+        const nodeObj = { id: myId, parentId, label: `[${low}..${high}]`, sub: a.slice(low, high + 1).join(','), status: 'active' };
+        treeNodes.push(nodeObj);
+        stack.push({ fn: `quickSort(low=${low}, high=${high})` });
+
+        if (low < high) {
+          push(2, 'DIVIDE', `quickSort(${low}, ${high}): partition subarray around last element pivot arr[${high}] = ${a[high]}.`, {
+            range: [low, high], activeTreeId: myId
+          });
+
+          const pivot = a[high];
+          let i = low - 1;
+          stack.push({ fn: `partition(low=${low}, high=${high}, pivot=${pivot})` });
+          push(9, 'CHOOSE PIVOT', `Set pivot = arr[${high}] (${pivot}) and smaller-element boundary i = ${i}.`, {
+            range: [low, high], pivotIdx: high, activeTreeId: myId,
+            pointers: { [high]: ['pivot'] },
+            partitionInfo: { low, high, i, pivot }
+          });
+
+          for (let j = low; j < high; j++) {
+            cmp++;
+            if (a[j] <= pivot) {
+              i++;
+              push(11, 'COMPARE ≤ PIVOT', `arr[${j}] (${a[j]}) ≤ pivot (${pivot}) → increment i to ${i} and swap arr[${i}] & arr[${j}].`, {
+                range: [low, high], pivotIdx: high, compareIdx: j, activeTreeId: myId,
+                pointers: { [j]: ['j'], [high]: ['pivot'], ...(i >= low ? { [i]: ['i'] } : {}) },
+                partitionInfo: { low, high, i, pivot }
+              });
+              if (i !== j) { [a[i], a[j]] = [a[j], a[i]]; swaps++; }
+              push(12, 'SWAP LEFT', `Moved ${a[i]} into the ≤ pivot zone at index ${i}.`, {
+                range: [low, high], pivotIdx: high, activeIdx: i, activeTreeId: myId,
+                pointers: { [i]: ['i'], [j]: ['j'], [high]: ['pivot'] },
+                partitionInfo: { low, high, i, pivot }
+              });
+            } else {
+              push(11, 'COMPARE > PIVOT', `arr[${j}] (${a[j]}) > pivot (${pivot}) → stays in > pivot zone.`, {
+                range: [low, high], pivotIdx: high, compareIdx: j, activeTreeId: myId,
+                pointers: { [j]: ['j'], [high]: ['pivot'], ...(i >= low ? { [i]: ['i'] } : {}) },
+                partitionInfo: { low, high, i, pivot }
+              });
+            }
+          }
+
+          const pIdx = i + 1;
+          if (pIdx !== high) { [a[pIdx], a[high]] = [a[high], a[pIdx]]; swaps++; }
+          fixedSet.add(pIdx);
+          nodeObj.sub = `p=${a[pIdx]} @${pIdx}`;
+          push(15, 'PLACE PIVOT', `Swapped pivot (${a[pIdx]}) into its final sorted index ${pIdx}. Recurse on [${low}..${pIdx - 1}] and [${pIdx + 1}..${high}].`, {
+            range: [low, high], pivotIdx: pIdx, activeIdx: pIdx, activeTreeId: myId,
+            pointers: { [pIdx]: ['p'] },
+            partitionInfo: { low, high, i: pIdx - 1, pivot: a[pIdx] }
+          });
+          stack.pop();
+
+          qs(low, pIdx - 1, myId);
+          qs(pIdx + 1, high, myId);
+          nodeObj.status = 'done';
+        } else {
+          if (low === high && low >= 0 && low < n) fixedSet.add(low);
+          nodeObj.status = 'done';
+          push(2, 'BASE CASE', `quickSort(${low}, ${high}): ≤ 1 element — already sorted, return.`, {
+            range: [Math.max(0, low), Math.min(n - 1, high)], activeTreeId: myId
+          });
+        }
+        stack.pop();
+      }
+
+      push(1, 'READY', `Initial array [${a.join(', ')}]. Quick Sort picks the last element as pivot and partitions in-place.`, { range: [0, n - 1] });
+      qs(0, n - 1, null);
+      for (let k = 0; k < n; k++) fixedSet.add(k);
+      push(6, 'SORTED', `Quick Sort complete! Final sorted array: [${a.join(', ')}].`, { range: [0, n - 1] });
+      return steps;
+    }
+
+    function generateMergeSteps(input) {
+      const a = [...input];
+      const n = a.length;
+      const steps = [];
+      let cmp = 0, writes = 0;
+      const stack = [];
+      const treeNodes = [];
+      let nodeCounter = 0;
+
+      const push = (line, phase, msg, extra = {}) => {
+        steps.push({
+          arr: [...a], line, phase, msg, cmp, ops: writes,
+          callStack: stack.map(f => ({ ...f })),
+          pointers: extra.pointers || {},
+          range: extra.range || [0, n - 1],
+          leftRange: extra.leftRange || null,
+          rightRange: extra.rightRange || null,
+          tempB: extra.tempB ? [...extra.tempB] : null,
+          tempK: extra.tempK ?? -1,
+          copyX: extra.copyX ?? -1,
+          sortedAll: extra.sortedAll || false,
+          tree: treeNodes.map(nd => ({ ...nd })),
+          activeTreeId: extra.activeTreeId ?? -1
+        });
+      };
+
+      function ms(p, r, parentId) {
+        const myId = nodeCounter++;
+        const nodeObj = { id: myId, parentId, label: `[${p}..${r}]`, sub: a.slice(p, r + 1).join(','), status: 'active' };
+        treeNodes.push(nodeObj);
+        stack.push({ fn: `mergeSort(p=${p}, r=${r})` });
+
+        if (p < r) {
+          const q = p + Math.floor((r - p) / 2);
+          push(3, 'DIVIDE', `Split [${p}..${r}] at mid q = ${q} into Left [${p}..${q}] and Right [${q + 1}..${r}].`, {
+            range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], activeTreeId: myId,
+            pointers: { [p]: ['p'], [q]: ['q'], [r]: ['r'] }
+          });
+
+          ms(p, q, myId);
+          ms(q + 1, r, myId);
+
+          const b = new Array(r - p + 1).fill(null);
+          let i = p, j = q + 1, k = 0;
+          stack.push({ fn: `merge(p=${p}, q=${q}, r=${r})` });
+          push(11, 'START MERGE', `Merge sorted Left [${p}..${q}] and Right [${q + 1}..${r}] into temporary array b[${b.length}].`, {
+            range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, tempK: k, activeTreeId: myId,
+            pointers: { [i]: ['i'], [j]: ['j'] }
+          });
+
+          while (i <= q && j <= r) {
+            cmp++;
+            if (a[i] <= a[j]) {
+              b[k] = a[i]; writes++;
+              push(13, 'PICK LEFT', `a[${i}] (${a[i]}) ≤ a[${j}] (${a[j]}) → copy ${a[i]} to b[${k}], advance i and k.`, {
+                range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, tempK: k, activeTreeId: myId,
+                pointers: { [i]: ['i'], [j]: ['j'] }
+              });
+              i++; k++;
+            } else {
+              b[k] = a[j]; writes++;
+              push(14, 'PICK RIGHT', `a[${j}] (${a[j]}) < a[${i}] (${a[i]}) → copy ${a[j]} to b[${k}], advance j and k.`, {
+                range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, tempK: k, activeTreeId: myId,
+                pointers: { [i]: ['i'], [j]: ['j'] }
+              });
+              j++; k++;
+            }
+          }
+
+          while (i <= q) {
+            b[k] = a[i]; writes++;
+            push(16, 'CLEANUP LEFT', `Right half finished → copy leftover left element a[${i}] (${a[i]}) into b[${k}].`, {
+              range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, tempK: k, activeTreeId: myId,
+              pointers: { [i]: ['i'] }
+            });
+            i++; k++;
+          }
+
+          while (j <= r) {
+            b[k] = a[j]; writes++;
+            push(17, 'CLEANUP RIGHT', `Left half finished → copy leftover right element a[${j}] (${a[j]}) into b[${k}].`, {
+              range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, tempK: k, activeTreeId: myId,
+              pointers: { [j]: ['j'] }
+            });
+            j++; k++;
+          }
+
+          for (let x = 0; x < b.length; x++) {
+            a[p + x] = b[x]; writes++;
+            push(18, 'COPY BACK', `Copy merged b[${x}] (${b[x]}) back into a[${p + x}].`, {
+              range: [p, r], leftRange: [p, q], rightRange: [q + 1, r], tempB: b, copyX: x, activeTreeId: myId,
+              pointers: { [p + x]: ['p+x'] }
+            });
+          }
+          stack.pop();
+          nodeObj.sub = a.slice(p, r + 1).join(',');
+          nodeObj.status = 'done';
+        } else {
+          nodeObj.status = 'done';
+          push(2, 'BASE CASE', `Single element a[${p}] = ${a[p]} is already sorted — return.`, {
+            range: [p, r], activeTreeId: myId, pointers: { [p]: ['p=r'] }
+          });
+        }
+        stack.pop();
+      }
+
+      push(1, 'READY', `Initial array [${a.join(', ')}]. Merge Sort divides recursively down to single elements, then merges sorted halves.`, { range: [0, n - 1] });
+      ms(0, n - 1, null);
+      push(7, 'SORTED', `Merge Sort complete! Final sorted array: [${a.join(', ')}].`, { range: [0, n - 1], sortedAll: true });
+      return steps;
+    }
+
+    function generateHeapSteps(input) {
+      const a = [...input];
+      const n = a.length;
+      const steps = [];
+      let cmp = 0, swaps = 0;
+      const stack = [];
+
+      const addPtr = (map, idx, label) => {
+        if (idx < 0 || idx >= n) return;
+        if (!map[idx]) map[idx] = [];
+        if (!map[idx].includes(label)) map[idx].push(label);
+      };
+
+      const push = (line, phase, msg, extra = {}) => {
+        steps.push({
+          arr: [...a],
+          line,
+          phase,
+          heapPhase: extra.heapPhase || 'PHASE 1: BUILD MAX-HEAP',
+          msg,
+          cmp,
+          ops: swaps,
+          heapSize: extra.heapSize ?? n,
+          parentIdx: extra.parentIdx ?? -1,
+          largestIdx: extra.largestIdx ?? -1,
+          leftIdx: extra.leftIdx ?? -1,
+          rightIdx: extra.rightIdx ?? -1,
+          compareIdx: extra.compareIdx ?? -1,
+          swapPair: extra.swapPair || null,
+          pointers: extra.pointers || {},
+          callStack: stack.map(f => ({ ...f }))
+        });
+      };
+
+      function heapify(curN, i, phaseLabel) {
+        let largest = i;
+        const left = 2 * i + 1;
+        const right = 2 * i + 2;
+        const hasL = left < curN;
+        const hasR = right < curN;
+
+        const frame = {
+          fn: `heapify(arr, n=${curN}, i=${i})`,
+          meta: `largest=${largest}, L=${hasL ? left : '—'}, R=${hasR ? right : '—'}`
+        };
+        stack.push(frame);
+
+        const initPtrs = {};
+        addPtr(initPtrs, i, 'i');
+        addPtr(initPtrs, largest, 'largest');
+        if (hasL) addPtr(initPtrs, left, 'L');
+        if (hasR) addPtr(initPtrs, right, 'R');
+
+        push(12, 'HEAPIFY NODE', `heapify(n=${curN}, i=${i}): set largest = ${i} (val ${a[i]}). Children: left = 2(${i})+1 = ${left}${hasL ? ` (${a[left]})` : ' (out)'}, right = 2(${i})+2 = ${right}${hasR ? ` (${a[right]})` : ' (out)'}.`, {
+          heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+          leftIdx: hasL ? left : -1, rightIdx: hasR ? right : -1, pointers: initPtrs
+        });
+
+        if (hasL) {
+          cmp++;
+          if (a[left] > a[largest]) {
+            largest = left;
+            frame.meta = `largest=${largest}, L=${left}, R=${hasR ? right : '—'}`;
+            const pWin = {};
+            addPtr(pWin, i, 'i');
+            addPtr(pWin, left, 'L');
+            addPtr(pWin, largest, 'largest');
+            if (hasR) addPtr(pWin, right, 'R');
+            push(13, 'CHECK LEFT CHILD', `Compare left child arr[${left}] (${a[left]}) > arr[${i}] (${a[i]}) → TRUE! Update largest = ${left}.`, {
+              heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+              leftIdx: left, rightIdx: hasR ? right : -1, compareIdx: left, pointers: pWin
+            });
+          } else {
+            const pLose = {};
+            addPtr(pLose, i, 'i');
+            addPtr(pLose, largest, 'largest');
+            addPtr(pLose, left, 'L');
+            if (hasR) addPtr(pLose, right, 'R');
+            push(13, 'CHECK LEFT CHILD', `Compare left child arr[${left}] (${a[left]}) > arr[${largest}] (${a[largest]}) → FALSE. Keep largest = ${largest}.`, {
+              heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+              leftIdx: left, rightIdx: hasR ? right : -1, compareIdx: left, pointers: pLose
+            });
+          }
+        }
+
+        if (hasR) {
+          cmp++;
+          if (a[right] > a[largest]) {
+            const prevL = largest;
+            largest = right;
+            frame.meta = `largest=${largest}, L=${hasL ? left : '—'}, R=${right}`;
+            const pWin = {};
+            addPtr(pWin, i, 'i');
+            if (hasL) addPtr(pWin, left, 'L');
+            addPtr(pWin, right, 'R');
+            addPtr(pWin, largest, 'largest');
+            push(14, 'CHECK RIGHT CHILD', `Compare right child arr[${right}] (${a[right]}) > arr[${prevL}] (${a[prevL]}) → TRUE! Update largest = ${right}.`, {
+              heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+              leftIdx: hasL ? left : -1, rightIdx: right, compareIdx: right, pointers: pWin
+            });
+          } else {
+            const pLose = {};
+            addPtr(pLose, i, 'i');
+            addPtr(pLose, largest, 'largest');
+            if (hasL) addPtr(pLose, left, 'L');
+            addPtr(pLose, right, 'R');
+            push(14, 'CHECK RIGHT CHILD', `Compare right child arr[${right}] (${a[right]}) > arr[${largest}] (${a[largest]}) → FALSE. Keep largest = ${largest}.`, {
+              heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+              leftIdx: hasL ? left : -1, rightIdx: right, compareIdx: right, pointers: pLose
+            });
+          }
+        }
+
+        if (largest !== i) {
+          [a[i], a[largest]] = [a[largest], a[i]];
+          swaps++;
+          const pSwap = {};
+          addPtr(pSwap, i, 'i');
+          addPtr(pSwap, largest, 'largest');
+          push(16, 'SIFT DOWN SWAP', `largest (${largest}) ≠ i (${i}): swapped arr[${i}] (${a[i]}) and arr[${largest}] (${a[largest]}). Recursively sift down at index ${largest}.`, {
+            heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: largest,
+            leftIdx: hasL ? left : -1, rightIdx: hasR ? right : -1, swapPair: [i, largest], pointers: pSwap
+          });
+          heapify(curN, largest, phaseLabel);
+        } else {
+          const pOk = {};
+          addPtr(pOk, i, 'i');
+          addPtr(pOk, i, 'largest');
+          push(15, 'HEAP PROPERTY OK', `largest == i (${i}): parent ${a[i]} is ≥ its children. Subtree rooted at ${i} satisfies Max-Heap.`, {
+            heapPhase: phaseLabel, heapSize: curN, parentIdx: i, largestIdx: i,
+            leftIdx: hasL ? left : -1, rightIdx: hasR ? right : -1, pointers: pOk
+          });
+        }
+
+        stack.pop();
+      }
+
+      stack.push({ fn: 'heapSort(arr)', meta: `n = ${n}` });
+      const lastNonLeaf = Math.floor(n / 2) - 1;
+      push(2, 'READY', `Initial array [${a.join(', ')}] (n = ${n}). Phase 1 builds a Max-Heap bottom-up from last non-leaf index n/2 - 1 = ${lastNonLeaf} down to 0.`, {
+        heapPhase: 'PHASE 1: BUILD MAX-HEAP', heapSize: n
+      });
+
+      for (let i = lastNonLeaf; i >= 0; i--) {
+        const pCall = {};
+        addPtr(pCall, i, 'i');
+        push(4, 'BUILD MAX-HEAP', `Bottom-up build loop i = ${i}: call heapify(arr, ${n}, ${i}) to enforce Max-Heap on subtree rooted at ${i}.`, {
+          heapPhase: 'PHASE 1: BUILD MAX-HEAP', heapSize: n, parentIdx: i, pointers: pCall
+        });
+        heapify(n, i, 'PHASE 1: BUILD MAX-HEAP');
+      }
+
+      push(5, 'MAX-HEAP READY', `Max-Heap construction complete! Largest element arr[0] = ${a[0]} sits at the root. Phase 2 extracts the root to the sorted suffix.`, {
+        heapPhase: 'PHASE 2: EXTRACT & HEAPIFY', heapSize: n, parentIdx: 0, pointers: { 0: ['root'] }
+      });
+
+      for (let i = n - 1; i > 0; i--) {
+        [a[0], a[i]] = [a[i], a[0]];
+        swaps++;
+        push(6, 'EXTRACT MAX', `Swapped root arr[0] (${a[i]}) with last heap element arr[${i}] (${a[0]}). Value ${a[i]} is now locked in sorted suffix [${i}..${n - 1}].`, {
+          heapPhase: 'PHASE 2: EXTRACT & HEAPIFY', heapSize: i, swapPair: [0, i],
+          pointers: { 0: ['root'], [i]: ['end'] }
+        });
+        heapify(i, 0, 'PHASE 2: EXTRACT & HEAPIFY');
+      }
+
+      stack.pop();
+      push(9, 'SORTED', `Heap Sort complete! All elements extracted in ascending order: [${a.join(', ')}].`, {
+        heapPhase: 'COMPLETE: SORTED', heapSize: 0
+      });
+      return steps;
+    }
+
+    function rebuildSortSteps() {
+      stopSortPlay();
+      const map = {
+        insertion: generateInsertionSteps,
+        selection: generateSelectionSteps,
+        quick: generateQuickSteps,
+        merge: generateMergeSteps,
+        heap: generateHeapSteps
+      };
+      sortState.steps = map[sortState.algo](sortState.baseArr);
+      sortState.idx = 0;
+      const scrub = document.getElementById('sortScrubber');
+      scrub.max = Math.max(0, sortState.steps.length - 1);
+      scrub.value = 0;
+      renderSortCurrent();
+    }
+
+    function selectSortAlgo(algo) {
+      sortState.algo = algo;
+      ['insertion', 'selection', 'quick', 'merge', 'heap'].forEach(k => {
+        const b = document.getElementById(`sortTab-${k}`);
+        b.className = k === algo
+          ? 'subtab-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all'
+          : 'subtab-idle px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all';
+      });
+      rebuildSortSteps();
+    }
+
+    function loadSortPreset(arr) {
+      document.getElementById('sortErrorMsg').classList.add('hidden');
+      sortState.baseArr = [...arr];
+      document.getElementById('sortArrayInput').value = arr.join(', ');
+      rebuildSortSteps();
+    }
+
+    function randomizeSortArray() {
+      const len = 6 + Math.floor(Math.random() * 3); // 6 to 8 numbers
+      const arr = Array.from({ length: len }, () => Math.floor(Math.random() * 88) + 2);
+      loadSortPreset(arr);
+    }
+
+    function applyCustomSortArray() {
+      const raw = document.getElementById('sortArrayInput').value.trim();
+      const err = document.getElementById('sortErrorMsg');
+      const parts = raw.split(/[\s,]+/).filter(Boolean);
+      if (parts.length < 2 || parts.length > 10) {
+        err.textContent = 'Enter between 2 and 10 integers separated by commas or spaces.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const nums = parts.map(Number);
+      if (nums.some(n => !Number.isFinite(n) || !Number.isInteger(n))) {
+        err.textContent = 'All values must be valid whole integers.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      sortState.baseArr = nums;
+      rebuildSortSteps();
+    }
+
+    function sortStep(delta) {
+      stopSortPlay();
+      sortState.idx = Math.max(0, Math.min(sortState.steps.length - 1, sortState.idx + delta));
+      renderSortCurrent();
+    }
+    function sortJumpTo(idx) {
+      stopSortPlay();
+      sortState.idx = Math.max(0, Math.min(sortState.steps.length - 1, idx));
+      renderSortCurrent();
+    }
+    function sortReset() {
+      stopSortPlay();
+      sortState.idx = 0;
+      renderSortCurrent();
+    }
+    function stopSortPlay() {
+      sortState.playing = false;
+      if (sortState.timer) { clearInterval(sortState.timer); sortState.timer = null; }
+      const btn = document.getElementById('sortPlayBtn');
+      if (btn) btn.textContent = 'Play';
+    }
+    function sortTogglePlay() {
+      if (sortState.playing) { stopSortPlay(); return; }
+      if (sortState.idx >= sortState.steps.length - 1) sortState.idx = 0;
+      sortState.playing = true;
+      document.getElementById('sortPlayBtn').textContent = 'Pause';
+      sortState.timer = setInterval(() => {
+        if (sortState.idx < sortState.steps.length - 1) {
+          sortState.idx++;
+          renderSortCurrent();
+        } else {
+          stopSortPlay();
+        }
+      }, Math.round(880 / sortState.speed));
+    }
+    function setSortSpeed(sp) {
+      sortState.speed = sp;
+      document.querySelectorAll('.sort-speed-btn').forEach(btn => {
+        const active = Number(btn.dataset.sortSpeed) === sp;
+        btn.style.backgroundColor = active ? 'var(--action)' : 'transparent';
+        btn.style.color = active ? 'var(--action-text)' : 'var(--text-muted)';
+        btn.style.fontWeight = active ? '700' : '600';
+      });
+      if (sortState.playing) { stopSortPlay(); sortTogglePlay(); }
+    }
+
+    function renderRecursionTreeSvg(nodes, activeId) {
+      if (!nodes || !nodes.length) return '<div class="text-xs text-muted font-mono py-4 text-center">Tree builds as recursion runs...</div>';
+      const byId = new Map(nodes.map(n => [n.id, { ...n, children: [] }]));
+      let root = null;
+      byId.forEach(n => {
+        if (n.parentId === null || !byId.has(n.parentId)) root = n;
+        else byId.get(n.parentId).children.push(n);
+      });
+      if (!root) return '';
+
+      let leafX = 0, maxDepth = 0;
+      (function layout(node, depth) {
+        maxDepth = Math.max(maxDepth, depth);
+        if (!node.children.length) node.x = leafX++ * 96 + 56;
+        else {
+          node.children.forEach(c => layout(c, depth + 1));
+          node.x = (node.children[0].x + node.children[node.children.length - 1].x) / 2;
+        }
+        node.y = depth * 64 + 34;
+      })(root, 0);
+
+      const width = Math.max(480, leafX * 96 + 32);
+      const height = (maxDepth + 1) * 64 + 28;
+      let edges = '', boxes = '';
+
+      byId.forEach(n => {
+        n.children.forEach(c => {
+          edges += `<line x1="${n.x}" y1="${n.y + 18}" x2="${c.x}" y2="${c.y - 18}" stroke="var(--svg-edge)" stroke-width="1.8" />`;
+        });
+      });
+
+      byId.forEach(n => {
+        const isAct = n.id === activeId;
+        const isDone = n.status === 'done';
+        const fill = isAct ? 'var(--action)' : (isDone ? 'var(--sorted-bg)' : 'var(--svg-node-bg)');
+        const stroke = isAct ? 'var(--action)' : (isDone ? 'var(--sorted-border)' : 'var(--svg-node-stroke)');
+        const txt = isAct ? 'var(--action-text)' : (isDone ? 'var(--sorted-text)' : 'var(--svg-node-text)');
+        boxes += `
+          <g transform="translate(${n.x}, ${n.y})">
+            <rect x="-42" y="-18" width="84" height="36" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? 2.4 : 1.5}"></rect>
+            <text y="-3" text-anchor="middle" fill="${txt}" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(n.label)}</text>
+            <text y="11" text-anchor="middle" fill="${txt}" font-size="9" opacity="0.9" font-family="JetBrains Mono, monospace">${escapeHtml(n.sub.length > 13 ? n.sub.slice(0, 12) + '…' : n.sub)}</text>
+          </g>`;
+      });
+      return `<svg class="w-full" style="min-width:${Math.min(width, 520)}px; max-height:220px;" viewBox="0 0 ${width} ${height}">${edges}${boxes}</svg>`;
+    }
+
+    function renderHeapTreeSvg(st) {
+      const a = st.arr;
+      const n = a.length;
+      if (!n) return '';
+
+      const maxD = Math.floor(Math.log2(n));
+      const vbW = 680;
+      const vbH = (maxD + 1) * 78 + 46;
+
+      const coords = a.map((_, idx) => {
+        const d = Math.floor(Math.log2(idx + 1));
+        const posInLevel = idx - ((1 << d) - 1);
+        const slots = 1 << d;
+        const cx = 44 + ((posInLevel + 0.5) / slots) * (vbW - 88);
+        const cy = 40 + d * 76;
+        return { cx, cy };
+      });
+
+      let edges = '';
+      for (let idx = 1; idx < n; idx++) {
+        const p = Math.floor((idx - 1) / 2);
+        const isExtracted = idx >= st.heapSize;
+        const isSwapEdge = st.swapPair && st.swapPair.includes(p) && st.swapPair.includes(idx);
+
+        if (isExtracted) {
+          edges += `<line x1="${coords[p].cx}" y1="${coords[p].cy}" x2="${coords[idx].cx}" y2="${coords[idx].cy}" stroke="var(--sorted-border)" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7" />`;
+        } else if (isSwapEdge) {
+          edges += `<line x1="${coords[p].cx}" y1="${coords[p].cy}" x2="${coords[idx].cx}" y2="${coords[idx].cy}" stroke="var(--action)" stroke-width="2.8" />`;
+        } else {
+          edges += `<line x1="${coords[p].cx}" y1="${coords[p].cy}" x2="${coords[idx].cx}" y2="${coords[idx].cy}" stroke="var(--svg-edge)" stroke-width="2.2" />`;
+        }
+      }
+
+      let nodes = '';
+      for (let idx = 0; idx < n; idx++) {
+        const { cx, cy } = coords[idx];
+        const isExtracted = idx >= st.heapSize;
+        const isPrimary = idx === st.largestIdx || idx === st.parentIdx || (st.swapPair && st.swapPair.includes(idx));
+        const isChild = idx === st.compareIdx || idx === st.leftIdx || idx === st.rightIdx;
+
+        let fill = 'var(--svg-node-bg)';
+        let stroke = 'var(--svg-node-stroke)';
+        let valTxt = 'var(--svg-node-text)';
+        let idxTxt = 'var(--text-muted)';
+        let dash = '';
+
+        if (isExtracted) {
+          fill = 'var(--sorted-bg)';
+          stroke = 'var(--sorted-border)';
+          valTxt = 'var(--sorted-val)';
+          idxTxt = 'var(--sorted-text)';
+          dash = 'stroke-dasharray="3 2"';
+        } else if (isPrimary) {
+          fill = 'var(--action)';
+          stroke = 'var(--action)';
+          valTxt = 'var(--action-text)';
+          idxTxt = 'var(--action-text)';
+        } else if (isChild) {
+          fill = 'var(--cobalt)';
+          stroke = 'var(--cobalt)';
+          valTxt = 'var(--cobalt-text)';
+          idxTxt = 'var(--cobalt-text)';
+        }
+
+        nodes += `
+          <g transform="translate(${cx}, ${cy})">
+            <circle r="24" fill="${fill}" stroke="${stroke}" stroke-width="${isPrimary || isChild ? 2.8 : 2}" ${dash}></circle>
+            <text y="-1" text-anchor="middle" fill="${valTxt}" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">${a[idx]}</text>
+            <text y="12" text-anchor="middle" fill="${idxTxt}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">[${idx}]</text>
+          </g>`;
+      }
+
+      return `<svg class="w-full" style="min-width:500px; max-height:270px;" viewBox="0 0 ${vbW} ${vbH}">${edges}${nodes}</svg>`;
+    }
+
+    function renderSortCurrent() {
+      const st = sortState.steps[sortState.idx];
+      if (!st) return;
+      const meta = SORT_META[sortState.algo];
+
+      // Complexity Pill
+      document.getElementById('sortComplexityBadge').innerHTML = `
+        <span>Best: <strong style="color:var(--cobalt-bright);">${meta.best}</strong></span>
+        <span>&bull;</span>
+        <span>Avg/Worst: <strong style="color:var(--cobalt-bright);">${meta.avgWorst}</strong></span>
+        <span>&bull;</span>
+        <span>Space: <strong style="color:var(--cobalt-bright);">${meta.space}</strong></span>
+      `;
+
+      // Playback UI
+      document.getElementById('sortStepBadge').textContent = `Step ${sortState.idx} / ${sortState.steps.length - 1}`;
+      document.getElementById('sortScrubber').value = sortState.idx;
+      document.getElementById('sortPrevBtn').disabled = sortState.idx <= 0;
+      document.getElementById('sortNextBtn').disabled = sortState.idx >= sortState.steps.length - 1;
+
+      // Code Panel with Syntax Highlighting
+      document.getElementById('sortCodeTitle').textContent = meta.file;
+      document.getElementById('sortCodeSig').textContent = meta.sig;
+      document.getElementById('sortOpLabel').textContent = meta.opLabel;
+      document.getElementById('sortCmpCount').textContent = st.cmp;
+      document.getElementById('sortOpCount').textContent = st.ops;
+      document.getElementById('sortCodeBody').innerHTML = meta.code.map((ln, idx) => {
+        const lineNo = idx + 1;
+        return `<div class="code-line ${lineNo === st.line ? 'code-line-active' : ''}"><span class="code-lnum">${lineNo}</span><span>${highlightJavaLine(ln)}</span></div>`;
+      }).join('');
+
+      // Narration
+      document.getElementById('sortPhaseBadge').textContent = st.phase;
+      document.getElementById('sortNarration').textContent = st.msg;
+      if (sortState.algo === 'heap') {
+        const n = st.arr.length;
+        const heapTxt = st.heapSize > 0 ? `Heap [0..${st.heapSize - 1}]` : 'Heap Empty';
+        const sortedTxt = st.heapSize < n ? ` • Sorted [${st.heapSize}..${n - 1}]` : '';
+        document.getElementById('sortSubRangeBadge').textContent = `${heapTxt}${sortedTxt}`;
+      } else {
+        document.getElementById('sortSubRangeBadge').textContent = st.range
+          ? `[${st.range[0]} .. ${st.range[1]}]`
+          : `[0 .. ${st.arr.length - 1}]`;
+      }
+
+      // Variables or Call Stack
+      const stTitle = document.getElementById('sortStateTitle');
+      const stBody = document.getElementById('sortStateBody');
+      if (sortState.algo === 'insertion' || sortState.algo === 'selection') {
+        stTitle.textContent = 'LIVE VARIABLES';
+        stBody.className = 'flex flex-wrap gap-2';
+        stBody.innerHTML = Object.entries(st.vars).map(([k, v]) => `
+          <div class="surface-pill px-3 py-1.5 rounded-xl text-xs font-mono">
+            <span class="text-muted">${k} =</span> <strong class="text-strong">${v}</strong>
+          </div>`).join('');
+      } else if (sortState.algo === 'heap') {
+        stTitle.textContent = 'RECURSION CALL STACK & HEAP STATE';
+        stBody.className = 'flex flex-col gap-2 max-h-[230px] overflow-y-auto custom-scroll';
+        const isPhase2 = st.heapPhase && st.heapPhase.startsWith('PHASE 2');
+        const isDone = st.heapPhase && st.heapPhase.startsWith('COMPLETE');
+        const phaseStyle = isDone
+          ? 'background-color:var(--sorted-bg);border-color:var(--sorted-border);color:var(--sorted-text);'
+          : (isPhase2
+            ? 'background-color:var(--action-soft);border-color:var(--action-border);color:var(--action);'
+            : 'background-color:var(--cobalt-soft);border-color:var(--cobalt-border);color:var(--cobalt-bright);');
+        const phasePill = `
+          <div class="px-3 py-1.5 rounded-xl text-[11px] font-mono font-extrabold border flex items-center justify-between gap-2" style="${phaseStyle}">
+            <span>${escapeHtml(st.heapPhase)}</span>
+            <span>size=${st.heapSize}</span>
+          </div>`;
+
+        const framesHtml = (!st.callStack || !st.callStack.length)
+          ? '<div class="text-xs font-mono text-muted py-1">Call stack empty (Sorting complete)</div>'
+          : `<div class="flex flex-col-reverse gap-1.5">${st.callStack.map((frame, fi) => {
+              const top = fi === st.callStack.length - 1;
+              return `<div class="px-3 py-1.5 rounded-xl text-xs font-mono border flex flex-col gap-0.5"
+                style="${top ? 'background-color:var(--cobalt);color:var(--cobalt-text);border-color:var(--cobalt);font-weight:700;' : 'background-color:var(--bg-elevated);border-color:var(--border-pill);'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span>${escapeHtml(frame.fn)}</span>
+                  ${top ? '<span class="text-[10px] uppercase">ACTIVE</span>' : ''}
+                </div>
+                ${frame.meta ? `<span class="text-[10px] opacity-85">${escapeHtml(frame.meta)}</span>` : ''}
+              </div>`;
+            }).join('')}</div>`;
+        stBody.innerHTML = phasePill + framesHtml;
+      } else {
+        stTitle.textContent = 'CALL STACK';
+        stBody.className = 'flex flex-col-reverse gap-1.5 max-h-[210px] overflow-y-auto custom-scroll';
+        if (!st.callStack || !st.callStack.length) {
+          stBody.innerHTML = '<div class="text-xs font-mono text-muted py-1">Call stack empty</div>';
+        } else {
+          stBody.innerHTML = st.callStack.map((frame, fi) => {
+            const top = fi === st.callStack.length - 1;
+            return `<div class="px-3 py-1.5 rounded-xl text-xs font-mono border flex items-center justify-between"
+              style="${top ? 'background-color:var(--cobalt);color:var(--cobalt-text);border-color:var(--cobalt);font-weight:700;' : 'background-color:var(--bg-elevated);border-color:var(--border-pill);'}">
+              <span>${escapeHtml(frame.fn)}</span>
+              ${top ? '<span class="text-[10px] uppercase">ACTIVE</span>' : ''}
+            </div>`;
+          }).join('');
+        }
+      }
+
+      // Legend & Square Array Cells (Matching Screenshots!)
+      const legend = document.getElementById('sortLegend');
+      if (sortState.algo === 'insertion') {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--sorted-border);background:var(--sorted-bg);"></span> Sorted Left</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--action);background:var(--action-soft);"></span> Key / Insert</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--cobalt-bright);background:var(--cobalt-soft);"></span> Compare / Shift</span>`;
+      } else if (sortState.algo === 'selection') {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--sorted-border);background:var(--sorted-bg);"></span> Sorted Left</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--action);background:var(--action-soft);"></span> Current Min</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--cobalt-bright);background:var(--cobalt-soft);"></span> Scanning j</span>`;
+      } else if (sortState.algo === 'quick') {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--sorted-border);background:var(--sorted-bg);"></span> Placed Pivot</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--action);background:var(--action-soft);"></span> Active Pivot</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--cobalt-bright);background:var(--cobalt-soft);"></span> Scanning j</span>`;
+      } else if (sortState.algo === 'heap') {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--action);background:var(--action-soft);"></span> Parent i / Largest</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--cobalt-bright);background:var(--cobalt-soft);"></span> Child L / R</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--sorted-border);background:var(--sorted-bg);"></span> Sorted Suffix</span>`;
+      } else {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--action);background:var(--action-soft);"></span> Left [p..q]</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--cobalt-bright);background:var(--cobalt-soft);"></span> Right [q+1..r]</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border" style="border-color:var(--sorted-border);background:var(--sorted-bg);"></span> Sorted</span>`;
+      }
+
+      const arrWrap = document.getElementById('sortArrayVisual');
+      arrWrap.innerHTML = st.arr.map((val, idx) => {
+        let bg = 'var(--bg-elevated)', border = 'var(--border-pill)', text = 'var(--text-strong)';
+        const isSorted = (sortState.algo === 'insertion' || sortState.algo === 'selection')
+          ? idx < st.sortedEnd
+          : (sortState.algo === 'quick'
+            ? (st.fixedIndices && st.fixedIndices.includes(idx))
+            : (sortState.algo === 'heap' ? idx >= st.heapSize : st.sortedAll));
+
+        if (isSorted) {
+          bg = 'var(--sorted-bg)'; border = 'var(--sorted-border)'; text = 'var(--sorted-val)';
+        }
+        if (sortState.algo === 'merge' && !st.sortedAll) {
+          if (st.leftRange && idx >= st.leftRange[0] && idx <= st.leftRange[1]) {
+            bg = 'var(--action-soft)'; border = 'var(--action)'; text = 'var(--text-strong)';
+          } else if (st.rightRange && idx >= st.rightRange[0] && idx <= st.rightRange[1]) {
+            bg = 'var(--cobalt-soft)'; border = 'var(--cobalt-bright)'; text = 'var(--text-strong)';
+          }
+        }
+        if (sortState.algo === 'heap') {
+          const isPrimary = idx === st.largestIdx || idx === st.parentIdx || (st.swapPair && st.swapPair.includes(idx));
+          const isChild = idx === st.compareIdx || idx === st.leftIdx || idx === st.rightIdx;
+          if (isPrimary) {
+            bg = 'var(--action)'; border = 'var(--action)'; text = 'var(--action-text)';
+          } else if (isChild) {
+            bg = 'var(--cobalt)'; border = 'var(--cobalt)'; text = 'var(--cobalt-text)';
+          }
+        } else {
+          if (idx === st.pivotIdx || idx === st.activeIdx) {
+            bg = 'var(--action)'; border = 'var(--action)'; text = 'var(--action-text)';
+          } else if (idx === st.compareIdx) {
+            bg = 'var(--cobalt)'; border = 'var(--cobalt)'; text = 'var(--cobalt-text)';
+          }
+        }
+
+        const ptrs = (st.pointers && st.pointers[idx]) ? st.pointers[idx] : [];
+        const isHeapMode = sortState.algo === 'heap';
+        return `
+          <div class="relative flex flex-col items-center">
+            ${(!isHeapMode && ptrs.length) ? `<div class="absolute -top-6 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-extrabold whitespace-nowrap" style="background-color:var(--action);color:var(--action-text);">${ptrs.join(',')}</div>` : ''}
+            <div class="w-13 h-13 sm:w-14 sm:h-14 min-w-[52px] min-h-[52px] rounded-xl border-2 flex items-center justify-center font-mono font-extrabold text-base transition-all"
+                 style="background-color:${bg}; border-color:${border}; color:${text};">
+              ${val}
+            </div>
+            <span class="mt-1.5 text-[11px] font-mono text-muted">${idx}</span>
+            ${(isHeapMode && ptrs.length) ? `<div class="mt-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-extrabold whitespace-nowrap" style="background-color:var(--action);color:var(--action-text);">${ptrs.join(',')}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      // Tailored Bottom Panel (Matches Screenshot!)
+      const secTitle = document.getElementById('sortSecondaryTitle');
+      const secHint = document.getElementById('sortSecondaryHint');
+      const secBody = document.getElementById('sortSecondaryBody');
+
+      if (sortState.algo === 'heap') {
+        secTitle.textContent = 'LIVE COMPLETE BINARY TREE (MAX-HEAP SVG)';
+        secHint.textContent = 'Left = 2i + 1 • Right = 2i + 2';
+        secBody.innerHTML = `<div class="surface-pill rounded-xl p-2 overflow-x-auto">${renderHeapTreeSvg(st)}</div>`;
+      } else if (sortState.algo === 'insertion') {
+        secTitle.textContent = 'HELD CARD (KEY) & SORTED LEFT PARTITION';
+        secHint.textContent = `Sorted prefix: [0..${Math.max(0, st.sortedEnd - 1)}]`;
+        const sortedSlice = st.arr.slice(0, st.sortedEnd);
+        secBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+            <div class="sm:col-span-4 surface-pill rounded-xl p-3 flex flex-col items-center justify-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted">HELD CARD (KEY)</span>
+              <div class="w-14 h-14 rounded-xl border-2 border-dashed flex items-center justify-center font-mono font-extrabold text-lg"
+                   style="${st.keyVal !== null
+                     ? 'background-color:var(--action);border-color:var(--action);color:var(--action-text);border-style:solid;'
+                     : 'border-color:var(--border-pill);color:var(--text-muted);'}">
+                ${st.keyVal !== null ? st.keyVal : '—'}
+              </div>
+            </div>
+            <div class="sm:col-span-8 rounded-xl p-3 border flex flex-col justify-center gap-1.5"
+                 style="background-color:var(--sorted-bg);border-color:var(--sorted-border);">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--sorted-text);">
+                SORTED LEFT [0..${Math.max(0, st.sortedEnd - 1)}]
+              </span>
+              <div class="font-mono text-sm sm:text-base font-extrabold" style="color:var(--sorted-val);">
+                [ ${sortedSlice.join(' , ')} ]
+              </div>
+            </div>
+          </div>`;
+      } else if (sortState.algo === 'selection') {
+        secTitle.textContent = 'CURRENT MINIMUM (minIdx) & SORTED LEFT';
+        secHint.textContent = `Locked prefix: ${st.sortedEnd} element(s)`;
+        const minVal = (st.minIdx >= 0 && st.minIdx < st.arr.length) ? st.arr[st.minIdx] : null;
+        const sortedSlice = st.arr.slice(0, st.sortedEnd);
+        secBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+            <div class="sm:col-span-4 surface-pill rounded-xl p-3 flex flex-col items-center justify-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted">CURRENT MINIMUM</span>
+              <div class="px-4 h-12 rounded-xl border-2 flex items-center justify-center font-mono font-extrabold text-sm"
+                   style="${minVal !== null
+                     ? 'background-color:var(--action);border-color:var(--action);color:var(--action-text);'
+                     : 'border-color:var(--border-pill);color:var(--text-muted);'}">
+                ${minVal !== null ? `${minVal} (idx ${st.minIdx})` : '—'}
+              </div>
+            </div>
+            <div class="sm:col-span-8 rounded-xl p-3 border flex flex-col justify-center gap-1.5"
+                 style="background-color:var(--sorted-bg);border-color:var(--sorted-border);">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--sorted-text);">
+                SORTED LEFT (${st.sortedEnd} LOCKED)
+              </span>
+              <div class="font-mono text-sm sm:text-base font-extrabold" style="color:var(--sorted-val);">
+                [ ${sortedSlice.length ? sortedSlice.join(' , ') : 'empty'} ]
+              </div>
+            </div>
+          </div>`;
+      } else if (sortState.algo === 'quick') {
+        secTitle.textContent = 'PARTITION STATE & RECURSION TREE';
+        secHint.textContent = 'Pivot = Last Element arr[high]';
+        const pInfo = st.partitionInfo
+          ? `<div class="mb-3 surface-pill rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-4 text-xs font-mono">
+               <span>Range: <strong class="text-strong">[${st.partitionInfo.low}..${st.partitionInfo.high}]</strong></span>
+               <span>Pivot: <strong style="color:var(--action);">${st.partitionInfo.pivot}</strong></span>
+               <span>Wall i: <strong class="text-strong">${st.partitionInfo.i}</strong></span>
+             </div>`
+          : '';
+        secBody.innerHTML = pInfo + `<div class="surface-pill rounded-xl p-2 overflow-x-auto">${renderRecursionTreeSvg(st.tree, st.activeTreeId)}</div>`;
+      } else {
+        secTitle.textContent = 'TEMPORARY ARRAY b[] & RECURSION TREE';
+        secHint.textContent = 'b = new int[r - p + 1]';
+        const tempHtml = st.tempB ? `
+          <div class="mb-3 surface-pill rounded-xl p-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold text-muted mr-1">b[]:</span>
+            ${st.tempB.map((v, bi) => {
+              const isAct = bi === st.tempK || bi === st.copyX;
+              return `<div class="px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border"
+                style="${isAct ? 'background-color:var(--action);color:var(--action-text);border-color:var(--action);' : 'background-color:var(--bg-card);border-color:var(--border-pill);'}">
+                ${v === null ? '·' : v} <span class="text-[9px] opacity-70">[${bi}]</span>
+              </div>`;
+            }).join('')}
+          </div>` : '<div class="mb-3 text-xs font-mono text-muted">Temporary array b[] is allocated during merge(a, p, q, r).</div>';
+        secBody.innerHTML = tempHtml + `<div class="surface-pill rounded-xl p-2 overflow-x-auto">${renderRecursionTreeSvg(st.tree, st.activeTreeId)}</div>`;
+      }
+    }
+
+    /* =========================================================================
+       2. CONVERSIONS ENGINE (ALL 6 MODELS + FIXED-HEIGHT SCROLLABLE TRACE)
+       ========================================================================= */
+    const CONV_CONFIG = {
+      in2post: {
+        label: 'Infix → Postfix', scan: 'Scan: Left → Right', stackType: 'Operator Stack',
+        presets: ['A+B^C^D*E', '((A+B)*C-(D-E))/F', 'A-B/C+D^E^F']
+      },
+      in2pre: {
+        label: 'Infix → Prefix', scan: '3-Step Reverse Method', stackType: 'Operator Stack (Flipped Assoc)',
+        presets: ['A-B/C+D^E^F', '((A+B)*C-(D-E))/F', 'A*B/C*D']
+      },
+      post2in: {
+        label: 'Postfix → Infix', scan: 'Scan: Left → Right', stackType: 'Operand Stack',
+        presets: ['ABC^^D*E+', 'AB+CD-*E/', 'ABC/-DE*+']
+      },
+      pre2in: {
+        label: 'Prefix → Infix', scan: 'Scan: Right → Left', stackType: 'Operand Stack',
+        presets: ['*+AB-CD', '-+A*BC/D^EF', '+-A/BC^D^EF']
+      },
+      post2pre: {
+        label: 'Postfix → Prefix', scan: 'Scan: Left → Right', stackType: 'Operand Stack',
+        presets: ['AB+CD-*E/', 'ABC^^D*E+', 'AB+C*DE--F/']
+      },
+      pre2post: {
+        label: 'Prefix → Postfix', scan: 'Scan: Right → Left', stackType: 'Operand Stack',
+        presets: ['-+A*BC/D^EF', '*+AB-CD', '^A^BC']
+      }
+    };
+
+    const convState = {
+      mode: 'in2post',
+      expr: 'A+B^C^D*E',
+      tokens: [],
+      steps: [],
+      pipeline: null,
+      idx: 0,
+      playing: false,
+      timer: null,
+      speed: 1
+    };
+
+    function isOperator(ch) { return ['+', '-', '*', '/', '%', '^'].includes(ch); }
+    function prec(op) {
+      if (op === '^') return 3;
+      if (op === '*' || op === '/' || op === '%') return 2;
+      if (op === '+' || op === '-') return 1;
+      return 0;
+    }
+
+    function tokenizeExpression(raw) {
+      const cleaned = raw.trim();
+      if (!cleaned) return [];
+      if (/\s/.test(cleaned)) {
+        const out = [];
+        cleaned.split(/\s+/).forEach(part => {
+          const matches = part.match(/[A-Za-z0-9]+|[()+\-*/%^]/g);
+          if (matches) out.push(...matches);
+        });
+        return out;
+      }
+      return cleaned.match(/[A-Za-z0-9]|[()+\-*/%^]/g) || [];
+    }
+
+    function buildConversionTrace(mode, rawExpr) {
+      const tokens = tokenizeExpression(rawExpr);
+      if (!tokens.length) return { error: 'Please enter a valid expression.' };
+      const steps = [];
+      const multiChar = tokens.some(t => t.length > 1);
+      const joinOut = arr => arr.join(multiChar ? ' ' : '');
+
+      if (mode === 'in2post') {
+        let depth = 0;
+        for (const t of tokens) {
+          if (t === '(') depth++;
+          if (t === ')') depth--;
+          if (depth < 0) return { error: 'Unbalanced closing parenthesis ")" detected.' };
+        }
+        if (depth !== 0) return { error: 'Unbalanced opening parenthesis "(" detected.' };
+
+        const st = [], out = [];
+        steps.push({
+          tokenIdx: -1, symbol: '—', stack: [], output: '', action: 'Ready',
+          ruleTitle: 'Ready', trap: false,
+          explain: `Ready to convert Infix "${rawExpr}" to Postfix scanning Left → Right.`
+        });
+
+        tokens.forEach((tok, ti) => {
+          if (!isOperator(tok) && tok !== '(' && tok !== ')') {
+            out.push(tok);
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Pass',
+              ruleTitle: 'Operand → Output', trap: false,
+              explain: `"${tok}" is an operand — append directly to Postfix output.`
+            });
+          } else if (tok === '(') {
+            st.push(tok);
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Push',
+              ruleTitle: 'Push "("', trap: false,
+              explain: `Push "(" onto the stack as a temporary precedence floor (0).`
+            });
+          } else if (tok === ')') {
+            const popped = [];
+            while (st.length && st[st.length - 1] !== '(') {
+              const p = st.pop(); popped.push(p); out.push(p);
+            }
+            if (st.length && st[st.length - 1] === '(') st.pop();
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Pop',
+              ruleTitle: 'Pop until "("', trap: false,
+              explain: `Encountered ")": popped [${popped.join(', ') || 'none'}] to output and discarded brackets.`
+            });
+          } else {
+            let trap = false;
+            const popped = [];
+            const topBefore = st.length ? st[st.length - 1] : null;
+            if (tok === '^' && topBefore === '^') trap = true;
+
+            while (
+              st.length && isOperator(st[st.length - 1]) &&
+              (prec(st[st.length - 1]) > prec(tok) || (prec(st[st.length - 1]) === prec(tok) && tok !== '^'))
+            ) {
+              const p = st.pop(); popped.push(p); out.push(p);
+            }
+            if (popped.length >= 2) trap = true;
+            st.push(tok);
+
+            let ruleTitle = popped.length ? 'Pop & Push' : 'Push Operator';
+            let explain = '';
+            if (tok === '^' && topBefore === '^') {
+              ruleTitle = 'Right-Assoc ^ Stays!';
+              explain = `EXAM TRAP: "^" is right-associative! Do NOT pop the existing "^" — stack "^" on top of "^".`;
+            } else if (popped.length >= 2) {
+              ruleTitle = `Multi-Pop (${popped.length}) & Push`;
+              explain = `EXAM TRAP (While-Loop Multi-Pop): "${tok}" has lower/equal precedence, so pop ALL [${popped.join(', ')}] before pushing "${tok}".`;
+            } else if (popped.length === 1) {
+              explain = `Stack top "${popped[0]}" has higher/equal precedence than "${tok}" — pop "${popped[0]}" to output, then push "${tok}".`;
+            } else {
+              explain = `Push "${tok}" onto stack (higher precedence than stack top or stack empty).`;
+            }
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out),
+              action: popped.length ? 'Pop+Push' : 'Push', ruleTitle, trap, explain
+            });
+          }
+        });
+
+        const rem = [];
+        while (st.length) { const p = st.pop(); rem.push(p); out.push(p); }
+        steps.push({
+          tokenIdx: -1, symbol: 'End', stack: [], output: joinOut(out), action: 'Done',
+          ruleTitle: 'Drain Stack', trap: false,
+          explain: `End of expression: popped remaining [${rem.join(', ') || 'none'}] to finish Postfix = ${joinOut(out)}.`
+        });
+        return { tokens, steps, pipeline: null };
+      }
+
+      if (mode === 'in2pre') {
+        let depth = 0;
+        for (const t of tokens) {
+          if (t === '(') depth++;
+          if (t === ')') depth--;
+          if (depth < 0) return { error: 'Unbalanced closing parenthesis ")" detected.' };
+        }
+        if (depth !== 0) return { error: 'Unbalanced opening parenthesis "(" detected.' };
+
+        const revTokens = [...tokens].reverse().map(t => (t === '(' ? ')' : (t === ')' ? '(' : t)));
+        const st = [], out = [];
+
+        steps.push({
+          tokenIdx: -1, symbol: 'Step 1', stack: [], output: '', action: 'Reverse',
+          ruleTitle: 'Reverse & Swap Brackets', trap: tokens.includes('('),
+          explain: `Step 1: Reverse Infix and swap "(" ↔ ")" → "${joinOut(revTokens)}". Now run Step 2 (Modified Postfix).`
+        });
+
+        revTokens.forEach((tok, ti) => {
+          if (!isOperator(tok) && tok !== '(' && tok !== ')') {
+            out.push(tok);
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Pass',
+              ruleTitle: 'Operand → Output', trap: false,
+              explain: `"${tok}" is an operand — append to Step 2 Modified Postfix output.`
+            });
+          } else if (tok === '(') {
+            st.push(tok);
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Push',
+              ruleTitle: 'Push Swapped "("', trap: false,
+              explain: `Push swapped "(" onto the stack as a temporary precedence floor.`
+            });
+          } else if (tok === ')') {
+            const popped = [];
+            while (st.length && st[st.length - 1] !== '(') {
+              const p = st.pop(); popped.push(p); out.push(p);
+            }
+            if (st.length && st[st.length - 1] === '(') st.pop();
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out), action: 'Pop',
+              ruleTitle: 'Pop until "("', trap: false,
+              explain: `Encountered swapped ")": popped [${popped.join(', ') || 'none'}] and discarded brackets.`
+            });
+          } else {
+            let trap = false;
+            const popped = [];
+            const topBefore = st.length ? st[st.length - 1] : null;
+            const equalLeftStay = topBefore && isOperator(topBefore) && prec(topBefore) === prec(tok) && tok !== '^';
+            const equalExpPop = topBefore === '^' && tok === '^';
+            if (equalLeftStay || equalExpPop) trap = true;
+
+            while (
+              st.length && isOperator(st[st.length - 1]) &&
+              (prec(st[st.length - 1]) > prec(tok) || (prec(st[st.length - 1]) === prec(tok) && tok === '^'))
+            ) {
+              const p = st.pop(); popped.push(p); out.push(p);
+            }
+            st.push(tok);
+
+            let ruleTitle = popped.length ? 'Pop & Push' : 'Push Operator';
+            let explain = '';
+            if (equalExpPop) {
+              ruleTitle = 'Prefix Flip: Pop ^';
+              explain = `EXAM TRAP (Associativity Flip): In Step 2 reversed Prefix, equal "^" POPS the existing "^" before pushing!`;
+            } else if (equalLeftStay) {
+              ruleTitle = 'Prefix Flip: Stay!';
+              explain = `EXAM TRAP (Associativity Flip): Because the string is reversed, equal left-associative "${tok}" STAYS on top of "${topBefore}"!`;
+            } else if (popped.length) {
+              explain = `Popped higher-precedence [${popped.join(', ')}] to output, then pushed "${tok}".`;
+            } else {
+              explain = `Push "${tok}" onto operator stack.`;
+            }
+            steps.push({
+              tokenIdx: ti, symbol: tok, stack: [...st], output: joinOut(out),
+              action: popped.length ? 'Pop+Push' : 'Push', ruleTitle, trap, explain
+            });
+          }
+        });
+
+        while (st.length) out.push(st.pop());
+        const modPostfix = joinOut(out);
+        const finalPrefix = joinOut([...out].reverse());
+        steps.push({
+          tokenIdx: -1, symbol: 'Step 3', stack: [], output: finalPrefix, action: 'Done',
+          ruleTitle: 'Drain & Reverse → Prefix', trap: false,
+          explain: `Drained remaining stack for Modified Postfix "${modPostfix}", then Step 3 reversed it to final Prefix: ${finalPrefix}.`
+        });
+        return { tokens: revTokens, steps, pipeline: { step1: joinOut(revTokens), step2: modPostfix, step3: finalPrefix } };
+      }
+
+      // Operand-Stack Models
+      const isPrefixInput = mode === 'pre2in' || mode === 'pre2post';
+      const toInfix = mode === 'post2in' || mode === 'pre2in';
+      const scanOrder = isPrefixInput
+        ? tokens.map((t, i) => ({ tok: t, ti: i })).reverse()
+        : tokens.map((t, i) => ({ tok: t, ti: i }));
+
+      const st = [];
+      steps.push({
+        tokenIdx: -1, symbol: '—', stack: [], output: '', action: 'Ready',
+        ruleTitle: 'Ready', trap: false,
+        explain: `Ready for ${CONV_CONFIG[mode].label}. Scan ${isPrefixInput ? 'Right → Left' : 'Left → Right'} using an Operand Stack.`
+      });
+
+      for (const { tok, ti } of scanOrder) {
+        if (tok === '(' || tok === ')') {
+          return { error: `Parentheses are not allowed in ${isPrefixInput ? 'Prefix' : 'Postfix'} input.` };
+        }
+        if (!isOperator(tok)) {
+          st.push(tok);
+          steps.push({
+            tokenIdx: ti, symbol: tok, stack: [...st], output: st[st.length - 1], action: 'Push',
+            ruleTitle: 'Push Operand', trap: false,
+            explain: `"${tok}" is an operand — push "${tok}" onto the Operand Stack.`
+          });
+        } else {
+          if (st.length < 2) {
+            return { error: `Stack underflow at "${tok}"! Check operand/operator count (Operands − Operators must equal 1).` };
+          }
+          let op1, op2, popExplain;
+          if (isPrefixInput) {
+            op1 = st.pop(); op2 = st.pop();
+            popExplain = `1st pop = op1 ("${op1}"), 2nd pop = op2 ("${op2}")`;
+          } else {
+            op2 = st.pop(); op1 = st.pop();
+            popExplain = `1st pop = op2 ("${op2}"), 2nd pop = op1 ("${op1}")`;
+          }
+          const sep = multiChar ? ' ' : '';
+          const combined = toInfix
+            ? `(${op1} ${tok} ${op2})`
+            : (mode === 'post2pre' ? `${tok}${sep}${op1}${sep}${op2}` : `${op1}${sep}${op2}${sep}${tok}`);
+          const isNonComm = ['-', '/', '%', '^'].includes(tok);
+          st.push(combined);
+          steps.push({
+            tokenIdx: ti, symbol: tok, stack: [...st], output: combined, action: 'Pop+Push',
+            ruleTitle: isPrefixInput ? 'Pop (op1, op2) & Combine' : 'Pop (op2, op1) & Combine',
+            trap: isNonComm,
+            explain: `${isNonComm ? 'EXAM TRAP (Order Matters): ' : ''}Operator "${tok}" → ${popExplain}. Push "${combined}".`
+          });
+        }
+      }
+
+      if (st.length !== 1) return { error: `Invalid expression: ${st.length} items left on stack at the end.` };
+      steps.push({
+        tokenIdx: -1, symbol: 'End', stack: [...st], output: st[0], action: 'Done',
+        ruleTitle: 'Complete', trap: false,
+        explain: `Conversion complete! Final single expression on stack: ${st[0]}.`
+      });
+      return { tokens, steps, pipeline: null };
+    }
+
+    function selectConvMode(mode) {
+      stopConvPlay();
+      convState.mode = mode;
+      Object.keys(CONV_CONFIG).forEach(k => {
+        const b = document.getElementById(`convTab-${k}`);
+        b.className = k === mode
+          ? 'subtab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all'
+          : 'subtab-idle px-3 py-1.5 rounded-lg text-xs sm:text-sm transition-all';
+      });
+      const cfg = CONV_CONFIG[mode];
+      document.getElementById('convScanDirBadge').textContent = cfg.scan;
+      document.getElementById('convStackTypeBadge').textContent = cfg.stackType;
+      document.getElementById('convPresetsWrap').innerHTML = cfg.presets.map(p =>
+        `<button onclick="loadConvPreset('${escapeHtml(p)}')" class="btn-ghost px-2.5 py-1.5 rounded-xl text-xs font-mono">${escapeHtml(p)}</button>`
+      ).join('');
+      loadConvPreset(cfg.presets[0]);
+    }
+
+    function loadConvPreset(expr) {
+      document.getElementById('convExprInput').value = expr;
+      runCustomConversion();
+    }
+
+    function runCustomConversion() {
+      stopConvPlay();
+      const expr = document.getElementById('convExprInput').value.trim();
+      const err = document.getElementById('convErrorMsg');
+      const res = buildConversionTrace(convState.mode, expr);
+      if (res.error) {
+        err.textContent = res.error;
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      convState.expr = expr;
+      convState.tokens = res.tokens;
+      convState.steps = res.steps;
+      convState.pipeline = res.pipeline;
+      convState.idx = 0;
+
+      const scrub = document.getElementById('convScrubber');
+      scrub.max = Math.max(0, convState.steps.length - 1);
+      scrub.value = 0;
+      renderConvCurrent(false);
+    }
+
+    function convStep(delta) {
+      stopConvPlay();
+      convState.idx = Math.max(0, Math.min(convState.steps.length - 1, convState.idx + delta));
+      renderConvCurrent(true);
+    }
+    function convJumpTo(idx) {
+      stopConvPlay();
+      convState.idx = Math.max(0, Math.min(convState.steps.length - 1, idx));
+      renderConvCurrent(false);
+    }
+    function convReset() {
+      stopConvPlay();
+      convState.idx = 0;
+      renderConvCurrent(false);
+    }
+    function stopConvPlay() {
+      convState.playing = false;
+      if (convState.timer) { clearInterval(convState.timer); convState.timer = null; }
+      const btn = document.getElementById('convPlayBtn');
+      if (btn) btn.textContent = 'Play';
+    }
+    function convTogglePlay() {
+      if (convState.playing) { stopConvPlay(); return; }
+      if (convState.idx >= convState.steps.length - 1) convState.idx = 0;
+      convState.playing = true;
+      document.getElementById('convPlayBtn').textContent = 'Pause';
+      convState.timer = setInterval(() => {
+        if (convState.idx < convState.steps.length - 1) {
+          convState.idx++;
+          renderConvCurrent(true);
+        } else {
+          stopConvPlay();
+        }
+      }, Math.round(920 / convState.speed));
+    }
+    function setConvSpeed(sp) {
+      convState.speed = sp;
+      document.querySelectorAll('.conv-speed-btn').forEach(btn => {
+        const active = Number(btn.dataset.convSpeed) === sp;
+        btn.style.backgroundColor = active ? 'var(--action)' : 'transparent';
+        btn.style.color = active ? 'var(--action-text)' : 'var(--text-muted)';
+        btn.style.fontWeight = active ? '700' : '600';
+      });
+      if (convState.playing) { stopConvPlay(); convTogglePlay(); }
+    }
+
+    /**
+     * Internal-only smooth scroll inside .trace-table-scroll (never scrolls outer window).
+     */
+    function scrollTraceContainerInternally(scrollWrap, activeRow, smooth) {
+      if (!scrollWrap || !activeRow) return;
+      const thead = scrollWrap.querySelector('thead');
+      const headerHeight = thead ? thead.offsetHeight : 36;
+      const rowTop = activeRow.offsetTop;
+      const rowBottom = rowTop + activeRow.offsetHeight;
+      const viewTop = scrollWrap.scrollTop + headerHeight;
+      const viewBottom = scrollWrap.scrollTop + scrollWrap.clientHeight;
+
+      let targetTop = null;
+      if (rowBottom > viewBottom) targetTop = rowBottom - scrollWrap.clientHeight + 6;
+      else if (rowTop < viewTop) targetTop = Math.max(0, rowTop - headerHeight - 6);
+
+      if (targetTop !== null) {
+        scrollWrap.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+
+    function renderConvCurrent(smoothScroll = true) {
+      const st = convState.steps[convState.idx];
+      if (!st) return;
+      const total = convState.steps.length - 1;
+
+      document.getElementById('convStepBadge').textContent = `Step ${convState.idx} / ${total}`;
+      document.getElementById('convScrubber').value = convState.idx;
+      document.getElementById('convPrevBtn').disabled = convState.idx <= 0;
+      document.getElementById('convNextBtn').disabled = convState.idx >= total;
+
+      // 3-Step Prefix Pipeline
+      const pipeEl = document.getElementById('convPrefixPipeline');
+      if (convState.mode === 'in2pre' && convState.pipeline) {
+        pipeEl.classList.remove('hidden');
+        document.getElementById('pipeStep1Val').textContent = convState.pipeline.step1;
+        document.getElementById('pipeStep2Val').textContent = convState.idx >= 1 ? (convState.idx === total ? convState.pipeline.step2 : (st.output || 'Building...')) : 'Waiting...';
+        document.getElementById('pipeStep3Val').textContent = convState.idx === total ? convState.pipeline.step3 : 'Pending Step 3';
+      } else {
+        pipeEl.classList.add('hidden');
+      }
+
+      // Input Token Stream
+      const isRightToLeft = convState.mode === 'pre2in' || convState.mode === 'pre2post';
+      document.getElementById('convTokenStream').innerHTML = convState.tokens.map((tok, i) => {
+        const isCurrent = i === st.tokenIdx;
+        const isProcessed = st.tokenIdx === -1
+          ? convState.idx === total
+          : (isRightToLeft ? i > st.tokenIdx : i < st.tokenIdx);
+
+        let style = 'background-color:var(--bg-elevated);border-color:var(--border-pill);color:var(--text-main);';
+        if (isCurrent) {
+          style = 'background-color:var(--action);border-color:var(--action);color:var(--action-text);transform:translateY(-2px);';
+        } else if (isProcessed) {
+          style = 'background-color:var(--bg-card);border-color:var(--border-soft);color:var(--text-muted);opacity:0.65;';
+        }
+        return `<div class="min-w-[38px] h-10 px-2.5 rounded-xl border-2 flex items-center justify-center font-mono font-bold text-sm transition-all" style="${style}">${escapeHtml(tok)}</div>`;
+      }).join('');
+
+      // Visual Stack
+      document.getElementById('convStackActionBadge').textContent = st.action;
+      const stackWrap = document.getElementById('convVisualStack');
+      if (!st.stack.length) {
+        stackWrap.innerHTML = `<div class="text-xs font-mono text-muted my-auto">Stack is empty</div>`;
+      } else {
+        stackWrap.innerHTML = st.stack.map((item, si) => {
+          const isTop = si === st.stack.length - 1;
+          return `
+            <div class="stack-block-anim w-full max-w-[260px] px-4 py-2.5 rounded-xl border-2 flex items-center justify-between gap-2 font-mono text-xs sm:text-sm font-bold shrink-0"
+                 style="${isTop
+                   ? 'background-color:var(--action);border-color:var(--action);color:var(--action-text);'
+                   : 'background-color:var(--bg-card);border-color:var(--border-pill);color:var(--text-main);'}">
+              <span class="truncate">${escapeHtml(item)}</span>
+              ${isTop ? '<span class="text-[10px] font-extrabold uppercase tracking-wider shrink-0">TOP</span>' : ''}
+            </div>`;
+        }).join('');
+        stackWrap.scrollTop = -stackWrap.scrollHeight;
+      }
+
+      // Explanation & Live Output
+      document.getElementById('convRuleTitle').textContent = st.ruleTitle;
+      document.getElementById('convTrapBadge').classList.toggle('hidden', !st.trap);
+      document.getElementById('convExplanation').textContent = st.explain;
+      document.getElementById('convOutputValue').textContent = st.output || '—';
+
+      // Exam-Style Step Trace Table
+      document.getElementById('convRowCountPill').textContent = `${convState.idx + 1} / ${convState.steps.length} rows`;
+      const traceBody = document.getElementById('convTraceBody');
+      const traceScroll = document.getElementById('convTraceScroll');
+      traceBody.innerHTML = convState.steps.slice(0, convState.idx + 1).map((row, ri) => {
+        const isActive = ri === convState.idx;
+        return `
+          <tr id="convTraceRow-${ri}" class="${isActive ? 'trace-row-active' : ''}">
+            <td class="text-muted ${isActive ? 'font-extrabold text-strong' : ''}">${ri}</td>
+            <td class="font-bold text-strong">${escapeHtml(row.symbol)}</td>
+            <td class="text-main">[ ${escapeHtml(row.stack.join(' , '))} ]</td>
+            <td class="font-bold" style="color:var(--action);">${escapeHtml(row.output || '—')}</td>
+            <td class="font-sans text-xs ${isActive ? 'font-bold text-strong' : 'text-muted'}">${escapeHtml(row.ruleTitle)}</td>
+          </tr>`;
+      }).join('');
+
+      scrollTraceContainerInternally(traceScroll, document.getElementById(`convTraceRow-${convState.idx}`), smoothScroll);
+    }
+
+    /* =========================================================================
+       3. AVL TREE ENGINE (INSERT, 3-CASE DELETE, EXPLICIT LR/RL STEPS)
+       ========================================================================= */
+    const AVL_CODE = [
+      'Node insert(Node node, int key) {',
+      '    if (node == null) return new Node(key);',
+      '    if (key < node.key) node.left = insert(node.left, key);',
+      '    else if (key > node.key) node.right = insert(node.right, key);',
+      '    updateHeight(node);',
+      '    int bf = getBalance(node); // h(L) - h(R)',
+      '    // LL Case -> Single Right Rotation',
+      '    if (bf > 1 && getBalance(node.left) >= 0) return rightRotate(node);',
+      '    // RR Case -> Single Left Rotation',
+      '    if (bf < -1 && getBalance(node.right) <= 0) return leftRotate(node);',
+      '    // LR Case -> Left Rotate child, then Right Rotate node',
+      '    if (bf > 1 && getBalance(node.left) < 0) {',
+      '        node.left = leftRotate(node.left);',
+      '        return rightRotate(node);',
+      '    }',
+      '    // RL Case -> Right Rotate child, then Left Rotate node',
+      '    if (bf < -1 && getBalance(node.right) > 0) {',
+      '        node.right = rightRotate(node.right);',
+      '        return leftRotate(node);',
+      '    }',
+      '    return node;',
+      '}'
+    ];
+
+    const avlState = {
+      root: null,
+      snapshots: [],
+      idx: 0,
+      playing: false,
+      timer: null,
+      speed: 1
+    };
+
+    function cloneTree(node) {
+      if (!node) return null;
+      return { val: node.val, h: node.h, bf: node.bf, left: cloneTree(node.left), right: cloneTree(node.right) };
+    }
+    function hVal(n) { return n ? n.h : 0; }
+    function updateNodeMeta(n) {
+      if (!n) return;
+      n.h = 1 + Math.max(hVal(n.left), hVal(n.right));
+      n.bf = hVal(n.left) - hVal(n.right);
+    }
+    function recomputeAll(n) {
+      if (!n) return;
+      recomputeAll(n.left);
+      recomputeAll(n.right);
+      updateNodeMeta(n);
+    }
+    function rightRotate(y) {
+      const x = y.left, T2 = x.right;
+      x.right = y; y.left = T2;
+      updateNodeMeta(y); updateNodeMeta(x);
+      return x;
+    }
+    function leftRotate(x) {
+      const y = x.right, T2 = y.left;
+      y.left = x; x.right = T2;
+      updateNodeMeta(x); updateNodeMeta(y);
+      return y;
+    }
+    function treeContains(node, key) {
+      if (!node) return false;
+      if (key === node.val) return true;
+      return key < node.val ? treeContains(node.left, key) : treeContains(node.right, key);
+    }
+    function getMinNode(node) {
+      let cur = node;
+      while (cur && cur.left) cur = cur.left;
+      return cur;
+    }
+    function getTraversals(root) {
+      const pre = [], ino = [], post = [];
+      (function dfs(n) {
+        if (!n) return;
+        pre.push(n.val); dfs(n.left); ino.push(n.val); dfs(n.right); post.push(n.val);
+      })(root);
+      return { pre, ino, post };
+    }
+    function findDeepestUnbalancedPath(root) {
+      let bestPath = null;
+      (function dfs(node, path) {
+        if (!node) return;
+        const nextPath = [...path, node];
+        dfs(node.left, nextPath);
+        dfs(node.right, nextPath);
+        if (Math.abs(node.bf) > 1 && (!bestPath || nextPath.length > bestPath.length)) bestPath = nextPath;
+      })(root, []);
+      return bestPath;
+    }
+    function bstInsertRaw(node, key) {
+      if (!node) return { val: key, h: 1, bf: 0, left: null, right: null };
+      if (key < node.val) node.left = bstInsertRaw(node.left, key);
+      else if (key > node.val) node.right = bstInsertRaw(node.right, key);
+      updateNodeMeta(node);
+      return node;
+    }
+    function bstDeleteRaw(node, key, info) {
+      if (!node) return null;
+      if (key < node.val) node.left = bstDeleteRaw(node.left, key, info);
+      else if (key > node.val) node.right = bstDeleteRaw(node.right, key, info);
+      else {
+        if (!node.left && !node.right) { info.caseDesc = `Case 1 (Leaf): removed ${key}.`; return null; }
+        if (!node.left || !node.right) {
+          const child = node.left || node.right;
+          info.caseDesc = `Case 2 (One Child): replaced ${key} with ${child.val}.`;
+          return child;
+        }
+        const succ = getMinNode(node.right);
+        info.caseDesc = `Case 3 (Two Children): replaced ${key} with Inorder Successor ${succ.val}.`;
+        info.successorVal = succ.val;
+        node.val = succ.val;
+        node.right = bstDeleteRaw(node.right, succ.val, { caseDesc: '' });
+      }
+      updateNodeMeta(node);
+      return node;
+    }
+    function replaceAtParent(root, path, newSubtree) {
+      if (path.length === 1) return newSubtree;
+      const parent = path[path.length - 2], target = path[path.length - 1];
+      if (parent.left === target) parent.left = newSubtree;
+      else parent.right = newSubtree;
+      return root;
+    }
+
+    function applyAvlOpAndRecord(opType, key, snapshots, logs) {
+      if (opType === 'insert') {
+        if (treeContains(avlState.root, key)) return { error: `Key ${key} already exists in the AVL tree.` };
+        avlState.root = bstInsertRaw(avlState.root, key);
+        recomputeAll(avlState.root);
+        logs.push({ tag: 'INS', text: `Insert(${key})` });
+        snapshots.push({
+          tree: cloneTree(avlState.root), action: `INSERT ${key}`, badge: 'BST Insert', line: 2,
+          highlightVals: [key], unbalancedVal: null,
+          explain: `Inserted ${key} using standard BST rules and updated heights (h) and balance factors (BF).`,
+          logs: [...logs]
+        });
+      } else {
+        if (!treeContains(avlState.root, key)) return { error: `Key ${key} was not found in the AVL tree.` };
+        const info = { caseDesc: '', successorVal: null };
+        avlState.root = bstDeleteRaw(avlState.root, key, info);
+        recomputeAll(avlState.root);
+        logs.push({ tag: 'DEL', text: `Delete(${key})` });
+        snapshots.push({
+          tree: cloneTree(avlState.root), action: `DELETE ${key}`, badge: 'BST Delete', line: 5,
+          highlightVals: info.successorVal !== null ? [info.successorVal] : [], unbalancedVal: null,
+          explain: `Deleted ${key} — ${info.caseDesc} Checking ancestors for balance.`,
+          logs: [...logs]
+        });
+      }
+
+      let guard = 0;
+      while (guard++ < 12) {
+        recomputeAll(avlState.root);
+        const path = findDeepestUnbalancedPath(avlState.root);
+        if (!path) break;
+        const z = path[path.length - 1];
+        const bf = z.bf;
+
+        if (bf > 1 && z.left.bf >= 0) {
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: `IMBALANCE AT ${z.val}`, badge: 'LL → Right Rotate', line: 8,
+            highlightVals: [z.val, z.left.val], unbalancedVal: z.val,
+            explain: `Node ${z.val} has BF = +${bf} and left child ${z.left.val} has BF = ${z.left.bf} ≥ 0 (LL Case). Perform Single Right Rotation at ${z.val}.`,
+            logs: [...logs]
+          });
+          const newSub = rightRotate(z);
+          avlState.root = replaceAtParent(avlState.root, path, newSub);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'LL', text: `RightRotate(${z.val}) → root ${newSub.val}` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'LL ROTATION DONE', badge: 'Balanced', line: 8,
+            highlightVals: [newSub.val, z.val], unbalancedVal: null,
+            explain: `Completed Single Right Rotation at ${z.val}. Node ${newSub.val} became the balanced subtree root.`,
+            logs: [...logs]
+          });
+        } else if (bf < -1 && z.right.bf <= 0) {
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: `IMBALANCE AT ${z.val}`, badge: 'RR → Left Rotate', line: 10,
+            highlightVals: [z.val, z.right.val], unbalancedVal: z.val,
+            explain: `Node ${z.val} has BF = ${bf} and right child ${z.right.val} has BF = ${z.right.bf} ≤ 0 (RR Case). Perform Single Left Rotation at ${z.val}.`,
+            logs: [...logs]
+          });
+          const newSub = leftRotate(z);
+          avlState.root = replaceAtParent(avlState.root, path, newSub);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'RR', text: `LeftRotate(${z.val}) → root ${newSub.val}` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'RR ROTATION DONE', badge: 'Balanced', line: 10,
+            highlightVals: [newSub.val, z.val], unbalancedVal: null,
+            explain: `Completed Single Left Rotation at ${z.val}. Node ${newSub.val} became the balanced subtree root.`,
+            logs: [...logs]
+          });
+        } else if (bf > 1 && z.left.bf < 0) {
+          const childVal = z.left.val;
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: `IMBALANCE AT ${z.val}`, badge: 'LR Double Rotation', line: 12,
+            highlightVals: [z.val, childVal], unbalancedVal: z.val,
+            explain: `Node ${z.val} has BF = +${bf} and left child ${childVal} has BF = ${z.left.bf} < 0 (LR Case). Step 1: Left Rotate ${childVal}.`,
+            logs: [...logs]
+          });
+          z.left = leftRotate(z.left);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'LR', text: `Step 1: LeftRotate(${childVal})` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'LR INTERMEDIATE', badge: 'LR Step 1 Done → Right', line: 13,
+            highlightVals: [z.val, z.left.val], unbalancedVal: z.val,
+            explain: `LR Step 1 complete (Left Rotated ${childVal}). Now perform Step 2: Right Rotate ${z.val}.`,
+            logs: [...logs]
+          });
+          const newSub = rightRotate(z);
+          avlState.root = replaceAtParent(avlState.root, path, newSub);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'LR', text: `Step 2: RightRotate(${z.val}) → ${newSub.val}` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'LR ROTATION DONE', badge: 'Balanced', line: 14,
+            highlightVals: [newSub.val, z.val], unbalancedVal: null,
+            explain: `Completed LR Double Rotation! Node ${newSub.val} is now the balanced subtree root.`,
+            logs: [...logs]
+          });
+        } else if (bf < -1 && z.right.bf > 0) {
+          const childVal = z.right.val;
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: `IMBALANCE AT ${z.val}`, badge: 'RL Double Rotation', line: 17,
+            highlightVals: [z.val, childVal], unbalancedVal: z.val,
+            explain: `Node ${z.val} has BF = ${bf} and right child ${childVal} has BF = +${z.right.bf} > 0 (RL Case). Step 1: Right Rotate ${childVal}.`,
+            logs: [...logs]
+          });
+          z.right = rightRotate(z.right);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'RL', text: `Step 1: RightRotate(${childVal})` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'RL INTERMEDIATE', badge: 'RL Step 1 Done → Left', line: 18,
+            highlightVals: [z.val, z.right.val], unbalancedVal: z.val,
+            explain: `RL Step 1 complete (Right Rotated ${childVal}). Now perform Step 2: Left Rotate ${z.val}.`,
+            logs: [...logs]
+          });
+          const newSub = leftRotate(z);
+          avlState.root = replaceAtParent(avlState.root, path, newSub);
+          recomputeAll(avlState.root);
+          logs.push({ tag: 'RL', text: `Step 2: LeftRotate(${z.val}) → ${newSub.val}` });
+          snapshots.push({
+            tree: cloneTree(avlState.root), action: 'RL ROTATION DONE', badge: 'Balanced', line: 19,
+            highlightVals: [newSub.val, z.val], unbalancedVal: null,
+            explain: `Completed RL Double Rotation! Node ${newSub.val} is now the balanced subtree root.`,
+            logs: [...logs]
+          });
+        }
+      }
+      return { error: null };
+    }
+
+    function avlHandleInsert() {
+      stopAvlPlay();
+      const input = document.getElementById('avlValInput');
+      const err = document.getElementById('avlErrorMsg');
+      const val = parseInt(input.value, 10);
+      if (!Number.isFinite(val)) {
+        err.textContent = 'Enter a valid integer key to insert.';
+        err.classList.remove('hidden'); return;
+      }
+      const curSnap = avlState.snapshots[avlState.idx];
+      avlState.root = curSnap ? cloneTree(curSnap.tree) : null;
+      const baseLogs = curSnap ? [...curSnap.logs] : [];
+      const newSnaps = avlState.snapshots.slice(0, avlState.idx + 1);
+      const startIdx = newSnaps.length;
+
+      const res = applyAvlOpAndRecord('insert', val, newSnaps, baseLogs);
+      if (res.error) { err.textContent = res.error; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      input.value = '';
+      avlState.snapshots = newSnaps;
+      avlState.idx = startIdx;
+      updateAvlScrubber();
+      renderAvlCurrent();
+    }
+
+    function avlHandleDelete() {
+      stopAvlPlay();
+      const input = document.getElementById('avlValInput');
+      const err = document.getElementById('avlErrorMsg');
+      const val = parseInt(input.value, 10);
+      if (!Number.isFinite(val)) {
+        err.textContent = 'Enter an existing integer key to delete.';
+        err.classList.remove('hidden'); return;
+      }
+      const curSnap = avlState.snapshots[avlState.idx];
+      avlState.root = curSnap ? cloneTree(curSnap.tree) : null;
+      const baseLogs = curSnap ? [...curSnap.logs] : [];
+      const newSnaps = avlState.snapshots.slice(0, avlState.idx + 1);
+      const startIdx = newSnaps.length;
+
+      const res = applyAvlOpAndRecord('delete', val, newSnaps, baseLogs);
+      if (res.error) { err.textContent = res.error; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      input.value = '';
+      avlState.snapshots = newSnaps;
+      avlState.idx = startIdx;
+      updateAvlScrubber();
+      renderAvlCurrent();
+    }
+
+    function avlClear() {
+      stopAvlPlay();
+      document.getElementById('avlErrorMsg').classList.add('hidden');
+      avlState.root = null;
+      avlState.snapshots = [{
+        tree: null, action: 'EMPTY TREE', badge: 'Balanced', line: 1,
+        highlightVals: [], unbalancedVal: null,
+        explain: 'Tree cleared. Insert a key or click a curriculum sequence preset to trace AVL balancing.',
+        logs: []
+      }];
+      avlState.idx = 0;
+      updateAvlScrubber();
+      renderAvlCurrent();
+    }
+
+    function avlLoadSequence(seq) {
+      stopAvlPlay();
+      document.getElementById('avlErrorMsg').classList.add('hidden');
+      avlState.root = null;
+      const logs = [];
+      const snaps = [{
+        tree: null, action: 'SEQUENCE READY', badge: 'Ready', line: 1,
+        highlightVals: [], unbalancedVal: null,
+        explain: `Loaded sequence [${seq.join(', ')}]. Press Play or Step → to trace every insertion and rotation.`,
+        logs: []
+      }];
+      for (const key of seq) applyAvlOpAndRecord('insert', key, snaps, logs);
+      avlState.snapshots = snaps;
+      avlState.idx = 0;
+      updateAvlScrubber();
+      renderAvlCurrent();
+    }
+
+    function updateAvlScrubber() {
+      const scrub = document.getElementById('avlScrubber');
+      scrub.max = Math.max(0, avlState.snapshots.length - 1);
+      scrub.value = avlState.idx;
+    }
+    function avlStep(delta) {
+      stopAvlPlay();
+      avlState.idx = Math.max(0, Math.min(avlState.snapshots.length - 1, avlState.idx + delta));
+      renderAvlCurrent();
+    }
+    function avlJumpTo(idx) {
+      stopAvlPlay();
+      avlState.idx = Math.max(0, Math.min(avlState.snapshots.length - 1, idx));
+      renderAvlCurrent();
+    }
+    function avlResetPlayback() {
+      stopAvlPlay();
+      avlState.idx = 0;
+      renderAvlCurrent();
+    }
+    function stopAvlPlay() {
+      avlState.playing = false;
+      if (avlState.timer) { clearInterval(avlState.timer); avlState.timer = null; }
+      const btn = document.getElementById('avlPlayBtn');
+      if (btn) btn.textContent = 'Play';
+    }
+    function avlTogglePlay() {
+      if (avlState.playing) { stopAvlPlay(); return; }
+      if (avlState.idx >= avlState.snapshots.length - 1) avlState.idx = 0;
+      avlState.playing = true;
+      document.getElementById('avlPlayBtn').textContent = 'Pause';
+      avlState.timer = setInterval(() => {
+        if (avlState.idx < avlState.snapshots.length - 1) {
+          avlState.idx++;
+          renderAvlCurrent();
+        } else {
+          stopAvlPlay();
+        }
+      }, Math.round(1100 / avlState.speed));
+    }
+    function setAvlSpeed(sp) {
+      avlState.speed = sp;
+      document.querySelectorAll('.avl-speed-btn').forEach(btn => {
+        const active = Number(btn.dataset.avlSpeed) === sp;
+        btn.style.backgroundColor = active ? 'var(--action)' : 'transparent';
+        btn.style.color = active ? 'var(--action-text)' : 'var(--text-muted)';
+        btn.style.fontWeight = active ? '700' : '600';
+      });
+      if (avlState.playing) { stopAvlPlay(); avlTogglePlay(); }
+    }
+
+    function renderAvlTreeSvg(snap) {
+      const svg = document.getElementById('avlSvg');
+      if (!snap.tree) {
+        svg.setAttribute('viewBox', '0 0 760 380');
+        svg.innerHTML = `<text x="380" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-family="Inter, sans-serif" font-weight="600">Tree is empty — insert a key or click a sequence preset above</text>`;
+        return;
+      }
+
+      const positions = [];
+      let orderIdx = 0, maxDepth = 0;
+      (function assign(node, depth) {
+        if (!node) return;
+        maxDepth = Math.max(maxDepth, depth);
+        assign(node.left, depth + 1);
+        node._xIdx = orderIdx++;
+        node._depth = depth;
+        positions.push(node);
+        assign(node.right, depth + 1);
+      })(snap.tree, 0);
+
+      const count = Math.max(orderIdx, 1);
+      const vbW = Math.max(760, count * 78 + 80);
+      const vbH = Math.max(380, (maxDepth + 1) * 90 + 70);
+      svg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+
+      const stepX = (vbW - 100) / count;
+      positions.forEach(n => {
+        n._cx = 50 + (n._xIdx + 0.5) * stepX;
+        n._cy = 58 + n._depth * 84;
+      });
+
+      let edgesSvg = '', nodesSvg = '';
+      positions.forEach(n => {
+        if (n.left) edgesSvg += `<line x1="${n._cx}" y1="${n._cy}" x2="${n.left._cx}" y2="${n.left._cy}" stroke="var(--svg-edge)" stroke-width="2.4" />`;
+        if (n.right) edgesSvg += `<line x1="${n._cx}" y1="${n._cy}" x2="${n.right._cx}" y2="${n.right._cy}" stroke="var(--svg-edge)" stroke-width="2.4" />`;
+      });
+
+      positions.forEach(n => {
+        const isUnbal = n.val === snap.unbalancedVal || Math.abs(n.bf) > 1;
+        const isHigh = snap.highlightVals && snap.highlightVals.includes(n.val);
+
+        let fill = 'var(--svg-node-bg)', stroke = 'var(--svg-node-stroke)', txt = 'var(--svg-node-text)';
+        if (isHigh) { fill = 'var(--action)'; stroke = 'var(--action)'; txt = 'var(--action-text)'; }
+        if (isUnbal) { fill = 'var(--danger-bg)'; stroke = 'var(--danger-border)'; txt = 'var(--danger-text)'; }
+
+        const bfLabel = n.bf > 0 ? `+${n.bf}` : `${n.bf}`;
+        const bfBg = isUnbal ? 'var(--danger-border)' : 'var(--cobalt)';
+        const bfTxt = '#FFFFFF';
+
+        nodesSvg += `
+          <g transform="translate(${n._cx}, ${n._cy})">
+            <circle r="23" fill="${fill}" stroke="${stroke}" stroke-width="${isUnbal || isHigh ? 3 : 2}"></circle>
+            <text y="5" text-anchor="middle" fill="${txt}" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">${n.val}</text>
+            <rect x="-36" y="-34" width="32" height="16" rx="8" fill="var(--bg-card)" stroke="var(--border-pill)" stroke-width="1"></rect>
+            <text x="-20" y="-23" text-anchor="middle" fill="var(--text-main)" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">h:${n.h}</text>
+            <rect x="4" y="-34" width="38" height="16" rx="8" fill="${bfBg}"></rect>
+            <text x="23" y="-23" text-anchor="middle" fill="${bfTxt}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">BF:${bfLabel}</text>
+          </g>`;
+      });
+      svg.innerHTML = edgesSvg + nodesSvg;
+    }
+
+    function renderAvlCurrent() {
+      const snap = avlState.snapshots[avlState.idx];
+      if (!snap) return;
+      const total = avlState.snapshots.length - 1;
+
+      document.getElementById('avlStepBadge').textContent = `Step ${avlState.idx} / ${total}`;
+      document.getElementById('avlScrubber').value = avlState.idx;
+      document.getElementById('avlPrevBtn').disabled = avlState.idx <= 0;
+      document.getElementById('avlNextBtn').disabled = avlState.idx >= total;
+
+      document.getElementById('avlCodeBody').innerHTML = AVL_CODE.map((ln, idx) => {
+        const lineNo = idx + 1;
+        return `<div class="code-line ${lineNo === snap.line ? 'code-line-active' : ''}"><span class="code-lnum">${lineNo}</span><span>${highlightJavaLine(ln)}</span></div>`;
+      }).join('');
+
+      document.getElementById('avlActionBadge').textContent = snap.action;
+      const rotBadge = document.getElementById('avlRotationBadge');
+      rotBadge.textContent = snap.badge;
+      if (snap.unbalancedVal !== null) {
+        rotBadge.style.backgroundColor = 'var(--danger-bg)';
+        rotBadge.style.borderColor = 'var(--danger-border)';
+        rotBadge.style.color = 'var(--danger-text)';
+      } else {
+        rotBadge.style.backgroundColor = 'var(--sorted-bg)';
+        rotBadge.style.borderColor = 'var(--sorted-border)';
+        rotBadge.style.color = 'var(--sorted-text)';
+      }
+      document.getElementById('avlExplanation').textContent = snap.explain;
+
+      const tr = getTraversals(snap.tree);
+      document.getElementById('avlInorder').textContent = tr.ino.length ? tr.ino.join(' → ') : '—';
+      document.getElementById('avlPreorder').textContent = tr.pre.length ? tr.pre.join(' → ') : '—';
+      document.getElementById('avlPostorder').textContent = tr.post.length ? tr.post.join(' → ') : '—';
+
+      const logWrap = document.getElementById('avlLogScroll');
+      document.getElementById('avlLogCount').textContent = `${snap.logs.length} entries`;
+      if (!snap.logs.length) {
+        logWrap.innerHTML = `<div class="text-muted text-xs">No operations recorded yet.</div>`;
+      } else {
+        logWrap.innerHTML = snap.logs.map((entry, ei) => {
+          const isRot = ['LL', 'RR', 'LR', 'RL'].includes(entry.tag);
+          return `<div class="px-2.5 py-1.5 rounded-lg border flex items-center gap-2"
+            style="${isRot ? 'background-color:var(--action-soft);border-color:var(--action-border);' : 'background-color:var(--bg-elevated);border-color:var(--border-soft);'}">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold shrink-0"
+                  style="${isRot ? 'background-color:var(--action);color:var(--action-text);' : 'background-color:var(--cobalt);color:var(--cobalt-text);'}">${entry.tag}</span>
+            <span class="text-main truncate">${escapeHtml(entry.text)}</span>
+          </div>`;
+        }).join('');
+        logWrap.scrollTop = logWrap.scrollHeight;
+      }
+
+      renderAvlTreeSvg(snap);
+    }
+
+    /* =========================================================================
+       4. KEYBOARD SHORTCUTS & BOOTSTRAP
+       ========================================================================= */
+    document.addEventListener('keydown', e => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (currentMainTab === 'sorting') sortTogglePlay();
+        else if (currentMainTab === 'conversions') convTogglePlay();
+        else avlTogglePlay();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (currentMainTab === 'sorting') sortStep(1);
+        else if (currentMainTab === 'conversions') convStep(1);
+        else avlStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentMainTab === 'sorting') sortStep(-1);
+        else if (currentMainTab === 'conversions') convStep(-1);
+        else avlStep(-1);
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (currentMainTab === 'sorting') sortReset();
+        else if (currentMainTab === 'conversions') convReset();
+        else avlResetPlayback();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'dark';
+      try {
+        const stored = localStorage.getItem(THEME_KEY);
+        if (stored === 'light' || stored === 'dark') savedTheme = stored;
+      } catch (e) {}
+
+      selectSortAlgo('insertion');
+      selectConvMode('in2post');
+      avlLoadSequence([3, 2, 1, 4, 5, 6, 7, 16, 15]);
+      applyTheme(savedTheme);
+      switchMainTab('sorting');
+
+      document.getElementById('sortArrayInput').addEventListener('keydown', e => { if (e.key === 'Enter') applyCustomSortArray(); });
+      document.getElementById('convExprInput').addEventListener('keydown', e => { if (e.key === 'Enter') runCustomConversion(); });
+      document.getElementById('avlValInput').addEventListener('keydown', e => { if (e.key === 'Enter') avlHandleInsert(); });
+    });
+  </script>
+</body>
+</html>
